@@ -6,7 +6,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { navSections, sectionHref } from "@/config/navigation";
 import { useOverlay, type OverlayId } from "@/providers/OverlayProvider";
 
-/** Disclosure menu for screens narrower than `lg`. */
+/** Disclosure menu for screens narrower than `md`. */
 export function MobileMenu() {
   const [open, setOpen] = useState(false);
   const panelId = useId();
@@ -48,7 +48,7 @@ export function MobileMenu() {
   }, [open]);
 
   return (
-    <div className="lg:hidden">
+    <div className="md:hidden">
       <button
         ref={buttonRef}
         type="button"

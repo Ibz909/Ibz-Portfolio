@@ -22,9 +22,9 @@ test.describe("homepage", () => {
     ).toBeInViewport();
   });
 
-  test("Explore My Work scrolls to the Project Explorer", async ({ page }) => {
+  test("View projects scrolls to the Project Explorer", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("link", { name: /Explore My Work/ }).click();
+    await page.getByRole("link", { name: /^View projects/ }).click();
     await expect(page).toHaveURL(/#projects$/);
     await expect(
       page.getByRole("heading", { level: 2, name: "Project Explorer" }),

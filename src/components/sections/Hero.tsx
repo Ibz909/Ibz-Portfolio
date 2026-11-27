@@ -34,7 +34,7 @@ export function Hero() {
               href={sectionHref("projects")}
               icon={<ArrowRight className="size-4" />}
             >
-              Explore My Work
+              View projects
             </LinkButton>
           </div>
         </div>

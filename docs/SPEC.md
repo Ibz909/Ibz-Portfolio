@@ -163,7 +163,7 @@ Two columns on desktop, following the reference.
 - **Ibrahim Murtaza**, with the surname in blue
 - Rotating descriptors: Computer Science Graduate · Aspiring Software Developer · Front-End Development Enthusiast · AI-Assisted Development Enthusiast. Rotate subtly, with no layout shift, and respect reduced motion.
 - A short intro, which can be refined but should stay authentic: *"Building thoughtful digital experiences through modern front-end development, practical problem-solving and AI-assisted software development."*
-- One primary button, **Explore My Work →**, which smooth-scrolls to the **Project Explorer**. No View CV button here.
+- One primary button, **View projects →** (renamed from "Explore My Work"), which smooth-scrolls to the **Project Explorer**. No View CV button here.
 
 **Right:** a syntax-highlighted `about-me.ts` window with header dots, line numbers and fine borders. Keep it modestly sized, with valid, accurate code. For example:
 

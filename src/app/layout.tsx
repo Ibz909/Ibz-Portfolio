@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import { BackgroundGeometry } from "@/components/layout/BackgroundGeometry";
+import { Footer } from "@/components/layout/Footer";
 import { Dock } from "@/components/navigation/Dock";
 import { site } from "@/config/site";
 import { OverlayProvider } from "@/providers/OverlayProvider";
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <main id="main" tabIndex={-1} className="outline-none">
               {children}
             </main>
+            <Footer />
           </OverlayProvider>
         </ThemeProvider>
       </body>

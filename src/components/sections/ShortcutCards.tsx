@@ -83,7 +83,7 @@ export function ShortcutCards() {
   return (
     <section
       aria-label="Profiles and CV"
-      className="container-site pb-(--space-section)"
+      className="container-site pb-16 sm:pb-20"
     >
       <ul className="grid gap-4 lg:grid-cols-3">
         {shortcuts.map((shortcut) => (

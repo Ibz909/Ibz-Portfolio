@@ -132,6 +132,10 @@ export interface Profile {
   bio: string[];
   approach: ApproachItem[];
   musicNote?: string;
+  /** Opening line of the Contact section. */
+  contactIntro: string;
+  /** Short line in the footer. */
+  footerLine: string;
   aboutMeCode: AboutMeCode;
 }
 

@@ -251,14 +251,25 @@
 }
 
 /* about-me.ts: Shiki output with CSS line numbers */
+/* Long lines wrap with a hanging indent instead of scrolling, so the
+   (aria-hidden) code never needs keyboard focus to be read. */
 .code-window pre {
   counter-reset: line;
-  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   background: transparent !important;
+}
+
+/* A flex column drops the newline text between line spans. */
+.code-window code {
+  display: flex;
+  flex-direction: column;
 }
 
 .code-window .line {
   counter-increment: line;
+  padding-left: calc(2ch + 1.5rem);
+  text-indent: calc(-2ch - 1.5rem);
 }
 
 .code-window .line::before {
@@ -281,6 +292,18 @@
 
 .animate-rise {
   animation: rise-in var(--duration-slow) var(--ease-out-soft) both;
+}
+
+/* The hero text is the largest paint, so it's visible from the first frame
+   and only moves. Starting at opacity 0 would delay LCP. */
+@keyframes rise-in-visible {
+  from {
+    transform: translateY(10px);
+  }
+}
+
+.animate-rise-visible {
+  animation: rise-in-visible var(--duration-slow) var(--ease-out-soft) both;
 }
 
 /*

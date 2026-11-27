@@ -187,14 +187,14 @@ export function CommandPalette() {
                     value={item.id}
                     keywords={[item.label, ...(item.keywords ?? [])]}
                     onSelect={item.run}
-                    className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-3 text-sm text-fg-secondary data-[selected=true]:bg-accent-soft data-[selected=true]:text-fg"
+                    className="group flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-3 text-sm text-fg-secondary data-[selected=true]:bg-accent-soft data-[selected=true]:text-fg"
                   >
                     <span className="text-fg-muted">{item.icon}</span>
                     <span className="flex-1 truncate">{item.label}</span>
                     {item.hint ? (
                       <span
                         aria-hidden="true"
-                        className="font-mono text-xs text-fg-muted"
+                        className="font-mono text-xs text-fg-muted group-data-[selected=true]:text-fg-secondary"
                       >
                         {item.hint}
                       </span>

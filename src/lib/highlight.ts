@@ -14,5 +14,7 @@ const theme = createCssVariablesTheme({
  */
 export async function highlightTypeScript(source: string): Promise<string> {
   "use cache";
-  return codeToHtml(source, { lang: "ts", theme });
+  // No tabindex: the code is decorative (aria-hidden) and wraps instead
+  // of scrolling, so it shouldn't take keyboard focus.
+  return codeToHtml(source, { lang: "ts", theme, tabindex: false });
 }

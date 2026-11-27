@@ -32,7 +32,7 @@ export default function NotFound() {
         Followed a broken link?{" "}
         <Link
           href={sectionHref("contact")}
-          className="text-accent-text underline-offset-4 hover:underline"
+          className="text-accent-text underline underline-offset-4"
         >
           Let me know
         </Link>

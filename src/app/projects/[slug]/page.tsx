@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { CaseStudy } from "@/components/case-study/CaseStudy";
 import { site } from "@/config/site";
 import { projects } from "@/data/projects";
@@ -54,22 +53,15 @@ export async function generateMetadata({
 }
 
 /**
- * With Partial Prefetching, `params` is read inside Suspense so the route's
- * shell stays instant. Known slugs are fully prerendered anyway.
+ * Known slugs are prerendered by generateStaticParams. Any other slug
+ * renders on request, and awaiting params before anything streams lets
+ * notFound() send a real 404 status. That makes this route "blocking"
+ * for unknown slugs, which is what we want, so opt out of the instant
+ * navigation check.
  */
-export default function ProjectPage({ params }: PageProps) {
-  // The wrapper gives the router an element to scroll to on navigation,
-  // even before the suspended content has rendered.
-  return (
-    <div>
-      <Suspense fallback={null}>
-        <ProjectCaseStudy params={params} />
-      </Suspense>
-    </div>
-  );
-}
+export const instant = false;
 
-async function ProjectCaseStudy({ params }: PageProps) {
+export default async function ProjectPage({ params }: PageProps) {
   const { slug } = await params;
   const project = getProjectBySlug(projects, slug);
   if (!project || project.status === "planned") notFound();

@@ -19,7 +19,7 @@ export default function CvPage() {
         title="CV"
         intro={<p>{site.cv.description}</p>}
       />
-      <div className="container-site section-y">
+      <div className="container-site pt-12 pb-(--space-section) sm:pt-16">
         <CvContent cv={site.cv} />
       </div>
     </>

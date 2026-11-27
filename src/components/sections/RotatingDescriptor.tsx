@@ -26,9 +26,31 @@ export function RotatingDescriptor({ items }: { items: readonly string[] }) {
     return () => window.clearInterval(timer);
   }, [running, items.length]);
 
+  const control =
+    !reducedMotion && items.length > 1 ? (
+      <button
+        type="button"
+        onClick={() => setPaused((value) => !value)}
+        aria-label={
+          paused
+            ? "Resume rotating descriptions"
+            : "Pause rotating descriptions"
+        }
+        className="-mt-0.5 -ml-2 inline-flex size-8 shrink-0 items-center justify-center rounded-sm text-fg-muted transition-colors hover:text-fg"
+      >
+        {paused ? (
+          <Play aria-hidden="true" className="size-3.5" />
+        ) : (
+          <Pause aria-hidden="true" className="size-3.5" />
+        )}
+      </button>
+    ) : null;
+
   return (
-    <div className="flex items-center gap-3">
+    // Top-aligned: the box is sized by the longest item, which may wrap.
+    <div className="flex items-start gap-2">
       <p className="sr-only">{items.join(", ")}</p>
+      {control}
       <p
         aria-hidden="true"
         className="grid text-lg font-medium text-fg-secondary sm:text-xl"
@@ -46,24 +68,6 @@ export function RotatingDescriptor({ items }: { items: readonly string[] }) {
           </span>
         ))}
       </p>
-      {!reducedMotion && items.length > 1 ? (
-        <button
-          type="button"
-          onClick={() => setPaused((value) => !value)}
-          aria-label={
-            paused
-              ? "Resume rotating descriptions"
-              : "Pause rotating descriptions"
-          }
-          className="inline-flex size-8 shrink-0 items-center justify-center rounded-sm text-fg-muted transition-colors hover:text-fg"
-        >
-          {paused ? (
-            <Play aria-hidden="true" className="size-3.5" />
-          ) : (
-            <Pause aria-hidden="true" className="size-3.5" />
-          )}
-        </button>
-      ) : null}
     </div>
   );
 }

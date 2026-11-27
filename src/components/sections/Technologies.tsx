@@ -11,7 +11,7 @@ export function Technologies() {
       heading="My technical toolkit."
       intro="Languages, frameworks and tools I use to turn ideas into applications."
     >
-      <dl className="divide-y divide-line border-y border-line">
+      <dl className="divide-y divide-line border-t border-line">
         {toolkit.map((group) => (
           <div
             key={group.id}

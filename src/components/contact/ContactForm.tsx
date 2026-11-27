@@ -23,7 +23,7 @@ interface ContactFormProps {
 }
 
 const inputClass =
-  "block w-full rounded-md border border-line-control bg-bg-deep px-3.5 py-2.5 text-fg placeholder:text-fg-muted transition-colors focus:border-accent focus:outline-2 focus:outline-offset-0 focus:outline-focus aria-[invalid=true]:border-error";
+  "block w-full rounded-md border border-line-control bg-bg-deep px-3.5 light:bg-surface py-2.5 text-fg placeholder:text-fg-muted transition-colors focus:border-accent focus:outline-2 focus:outline-offset-0 focus:outline-focus aria-[invalid=true]:border-error";
 
 function Field({
   label,

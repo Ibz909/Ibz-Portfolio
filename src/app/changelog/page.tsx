@@ -19,7 +19,7 @@ export default function ChangelogPage() {
         title="What's changed"
         intro={<p>Notable changes to this site, release by release.</p>}
       />
-      <div className="container-site section-y">
+      <div className="container-site pt-12 pb-(--space-section) sm:pt-16">
         <ChangelogList entries={changelog} />
       </div>
     </>

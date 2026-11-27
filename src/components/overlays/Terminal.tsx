@@ -226,7 +226,7 @@ export function Terminal({ session, onSessionChange }: TerminalProps) {
                 key={command}
                 type="button"
                 onClick={() => execute(command)}
-                className="rounded-sm border border-line-strong px-2 py-0.5 text-fg-secondary transition-colors hover:border-line-control hover:text-fg"
+                className="inline-flex min-h-7 items-center rounded-sm border border-line-strong px-2.5 text-fg-secondary transition-colors hover:border-line-control hover:text-fg"
               >
                 {command}
               </button>
@@ -258,7 +258,7 @@ export function Terminal({ session, onSessionChange }: TerminalProps) {
         <button
           type="button"
           onClick={closeOverlay}
-          className="rounded-sm px-1.5 font-mono text-xs text-fg-muted transition-colors hover:text-fg"
+          className="inline-flex h-7 items-center rounded-sm px-2 font-mono text-xs text-fg-muted transition-colors hover:text-fg"
         >
           esc<span className="sr-only"> — close terminal</span>
         </button>

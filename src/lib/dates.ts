@@ -38,3 +38,11 @@ export function formatDateRange(
   if (start && end) return `${start} – ${end}`;
   return start ?? end;
 }
+
+/** "2026-03-01" → "1 Mar 2026". Unparseable values are returned unchanged. */
+export function formatIsoDate(value: string): string {
+  const [year, month, day] = value.split("-");
+  const name = MONTHS[Number(month) - 1];
+  if (!year || !name || !day) return value;
+  return `${Number(day)} ${name} ${year}`;
+}

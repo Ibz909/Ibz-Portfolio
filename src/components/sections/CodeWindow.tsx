@@ -1,20 +1,20 @@
 import { buildAboutMeSource } from "@/lib/about-me-code";
 import { highlightTypeScript } from "@/lib/highlight";
-import type { AboutMeCode } from "@/types/content";
+import type { AboutMeFact } from "@/types/content";
 
 /**
  * The hero's `about-me.ts` window. The highlighted code is decorative for
  * assistive tech; the same facts are given as a plain description list.
  */
 export async function CodeWindow({
-  code,
+  facts,
   filename = "about-me.ts",
 }: {
-  code: AboutMeCode;
+  facts: readonly AboutMeFact[];
   filename?: string;
 }) {
   // Trusted input: built from our own data and escaped by Shiki.
-  const html = await highlightTypeScript(buildAboutMeSource(code));
+  const html = await highlightTypeScript(buildAboutMeSource(facts));
 
   return (
     <figure className="code-window overflow-hidden rounded-lg border border-line-strong bg-code-bg shadow-raised">
@@ -34,12 +34,16 @@ export async function CodeWindow({
         dangerouslySetInnerHTML={{ __html: html }}
       />
       <dl className="sr-only">
-        <dt>Role</dt>
-        <dd>{code.role}</dd>
-        <dt>Focus</dt>
-        <dd>{code.focus.join(", ")}</dd>
-        <dt>Mindset</dt>
-        <dd>{code.mindset}</dd>
+        {facts.map((fact) => (
+          <div key={fact.key}>
+            <dt>{fact.label}</dt>
+            <dd>
+              {typeof fact.value === "string"
+                ? fact.value
+                : fact.value.join(", ")}
+            </dd>
+          </div>
+        ))}
       </dl>
     </figure>
   );

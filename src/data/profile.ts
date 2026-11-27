@@ -6,15 +6,15 @@ export const profile: Profile = {
   greeting: "Hello, I'm",
   descriptors: [
     "Computer Science Graduate",
-    "Aspiring Software Developer",
-    "Front-End Development Enthusiast",
-    "AI-Assisted Development Enthusiast",
+    "Front-End Developer",
+    "AI-Assisted Builder",
   ],
   intro:
-    "Building thoughtful digital experiences through modern front-end development, practical problem-solving and AI-assisted software development.",
+    "I build thoughtful, useful web experiences with modern front-end tools and AI-assisted development.",
+  // Drawn from Ibrahim's own background notes (docs/SPEC.md §5).
   bio: [
-    "I'm a Computer Science graduate with a passion for creating digital experiences that are both visually engaging and genuinely useful. I'm particularly drawn to front-end development, where creativity, design and technical problem-solving come together.",
-    "I enjoy taking an idea and turning it into something practical that people can use. I'm exploring AI-assisted development as a way to experiment with new approaches, improve my development process and bring ideas to life.",
+    "I got into Computer Science through an interest in apps and how they're made. Games and digital products made me curious about what happens behind the screen, and I've always enjoyed creating something of my own.",
+    "Front-end development is where that comes together for me: visual design, creativity, problem-solving and functionality in one place. I like turning an idea into something people can actually use, and I'm motivated by building things with a real purpose, including tools for myself, friends and family. I use AI-assisted tools to experiment and turn those ideas into working software.",
     "My ambition is to grow into a versatile developer, combining front-end expertise with full-stack development and the integration of AI into modern applications.",
   ],
   approach: [
@@ -45,13 +45,9 @@ export const profile: Profile = {
     "I'm looking for graduate and junior roles in software and front-end development. If you'd like to talk about an opportunity, a project or anything on this site, I'd be glad to hear from you.",
   footerLine: "Designed with purpose. Built with curiosity.",
   aboutMeCode: {
-    role: "Computer Science Graduate",
-    focus: [
-      "Front-End Development",
-      "Useful Digital Products",
-      "AI-Assisted Development",
-    ],
+    stack: ["react", "typescript", "tailwindcss"],
     mindset: "Build, learn and improve.",
+    openTo: "Graduate & junior roles",
   },
 };
 

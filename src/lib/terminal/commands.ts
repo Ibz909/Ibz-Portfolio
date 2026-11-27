@@ -91,7 +91,7 @@ const registry: Record<string, CommandDef> = {
       lines: [
         text("visitor"),
         text(
-          `You're browsing the portfolio of ${fullName}, ${profile.aboutMeCode.role.toLowerCase()}.`,
+          `You're browsing the portfolio of ${fullName}, ${profile.descriptors[0]?.toLowerCase() ?? "developer"}.`,
           "muted",
         ),
       ],

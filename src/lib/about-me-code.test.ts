@@ -1,23 +1,36 @@
 import { describe, expect, it } from "vitest";
-import { profile } from "@/data/profile";
-import { buildAboutMeSource } from "./about-me-code";
+import { buildAboutMeSource, getAboutMeFacts } from "./about-me-code";
 
-describe("buildAboutMeSource", () => {
-  it("produces the profile's facts as a TypeScript object literal", () => {
-    const source = buildAboutMeSource(profile.aboutMeCode);
-    expect(source.startsWith("const me = {")).toBe(true);
-    expect(source.endsWith("};")).toBe(true);
-    expect(source).toContain(`role: "${profile.aboutMeCode.role}",`);
-    for (const item of profile.aboutMeCode.focus)
-      expect(source).toContain(`"${item}",`);
+describe("about-me code", () => {
+  it("lists confirmed facts in order, derived from site data", () => {
+    const facts = getAboutMeFacts();
+    expect(facts.map((fact) => fact.key)).toEqual([
+      "degree",
+      "stack",
+      "learning",
+      "mindset",
+      "openTo",
+    ]);
+    expect(facts[0]?.value).toBe(
+      "BSc Computer Science, De Montfort University",
+    );
+    expect(facts[2]?.value).toBe("Next.js");
+  });
+
+  it("produces a valid TypeScript object literal", () => {
+    const source = buildAboutMeSource([
+      { key: "role", label: "Role", value: "Developer" },
+      { key: "stack", label: "Stack", value: ["React", "TypeScript"] },
+    ]);
+    expect(source).toBe(
+      'const me = {\n  role: "Developer",\n  stack: ["React", "TypeScript"],\n};',
+    );
   });
 
   it("escapes quotes so the code stays valid", () => {
-    const source = buildAboutMeSource({
-      role: 'Say "hi"',
-      focus: [],
-      mindset: "x",
-    });
+    const source = buildAboutMeSource([
+      { key: "role", label: "Role", value: 'Say "hi"' },
+    ]);
     expect(source).toContain('role: "Say \\"hi\\"",');
   });
 });

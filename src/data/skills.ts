@@ -1,0 +1,39 @@
+import type { TechId, Technology, ToolkitGroup } from "@/types/content";
+
+/** Every technology the site can name. Labels and icons are looked up by id. */
+export const technologies: Record<TechId, Technology> = {
+  python: { id: "python", label: "Python" },
+  html: { id: "html", label: "HTML5" },
+  css: { id: "css", label: "CSS3" },
+  javascript: { id: "javascript", label: "JavaScript" },
+  typescript: { id: "typescript", label: "TypeScript" },
+  react: { id: "react", label: "React" },
+  tailwindcss: { id: "tailwindcss", label: "Tailwind CSS" },
+  vite: { id: "vite", label: "Vite" },
+  git: { id: "git", label: "Git" },
+  github: { id: "github", label: "GitHub" },
+  "claude-code": {
+    id: "claude-code",
+    label: "Claude Code",
+    note: "Used to support implementation, experimentation and problem-solving.",
+  },
+  nextjs: { id: "nextjs", label: "Next.js", contexts: ["exploring"] },
+  "local-storage": { id: "local-storage", label: "Local storage" },
+};
+
+/** The toolkit section. Only confirmed technologies are listed. */
+export const toolkit: ToolkitGroup[] = [
+  {
+    id: "languages",
+    title: "Languages",
+    items: ["python", "html", "css", "javascript", "typescript"],
+  },
+  {
+    id: "frameworks",
+    title: "Frameworks & libraries",
+    items: ["react", "tailwindcss"],
+  },
+  { id: "tools", title: "Tools", items: ["vite", "git", "github"] },
+  { id: "ai", title: "AI-assisted development", items: ["claude-code"] },
+  { id: "exploring", title: "Currently exploring", items: ["nextjs"] },
+];

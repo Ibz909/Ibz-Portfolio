@@ -1,0 +1,22 @@
+/** Site-wide settings. Personal content lives in `src/data`. */
+export const site = {
+  name: "Ibrahim Murtaza",
+  title: "Ibrahim Murtaza — Computer Science Graduate",
+  description:
+    "Portfolio of Ibrahim Murtaza, a Computer Science graduate focused on front-end development, useful digital products and AI-assisted development.",
+  /** Set NEXT_PUBLIC_SITE_URL once a domain exists. */
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  version: "0.1.0",
+  /** The explorer is padded with "Coming soon" slots up to this many entries. */
+  minExplorerSlots: 3,
+  cv: {
+    label: "View CV",
+    description: "Explore my experience, education and skills.",
+    available: false,
+    path: "/documents/ibrahim-murtaza-cv.pdf",
+    lastUpdated: undefined as string | undefined,
+  },
+  contact: {
+    email: undefined as string | undefined,
+  },
+} as const;

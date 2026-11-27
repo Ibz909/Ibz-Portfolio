@@ -33,7 +33,7 @@ Next.js (App Router) · React · TypeScript (strict) · Tailwind CSS v4 (CSS-fir
 ## Design
 - Dark navy by default, plus a properly designed light theme (not just an inversion). Tokens are in SPEC §8 and centralised in `globals.css`.
 - Use blue accents strategically. Use cards and pill tags sparingly, generous section spacing (SPEC §9), monospace only for technical details.
-- Homepage order: dock → hero → featured project → GitHub/LinkedIn/CV cards → About → Technologies → Project Explorer → Experience & Education → Contact → footer.
+- Homepage order: dock → hero → GitHub/LinkedIn/CV cards → About → Technologies → Project Explorer → Experience & Education → Contact → footer. The Featured Project section is removed from the page for now (component kept in `src/components/sections/FeaturedProject.tsx`).
 - Nav order matches scroll order: `/home /about /projects /experience /contact`.
 - "Explore My Work" scrolls to the **Project Explorer**.
 - Meet WCAG 2.2 AA, respect `prefers-reduced-motion`, and make sure the terminal, command palette and Easter eggs never hold content that isn't available elsewhere.

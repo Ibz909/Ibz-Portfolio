@@ -50,3 +50,9 @@ Next.js (App Router) · React · TypeScript (strict) · Tailwind CSS v4 (CSS-fir
 - Theme: next-themes, class strategy, storage key `ibz-theme`. Use the `light:` variant for theme-specific styles, not JS checks.
 - TypeScript is pinned to ~6.0 (typescript-eslint supports <6.1). Cache Components is on (Next 16 default): wrap async server-only work such as Shiki in `"use cache"`.
 - Nav sections are defined once in `src/config/navigation.ts`. Site settings are in `src/config/site.ts`.
+
+## Conventions (added in Phase 6)
+- Terminal commands live in one registry, `src/lib/terminal/commands.ts`: pure functions over `src/data`, never `eval`. Anything there must also be reachable elsewhere on the site.
+- The palette and terminal share `OverlayDialog` (Radix Dialog + Motion) and the open state in `OverlayProvider`, which also returns focus to the opener.
+- Section reveals are the CSS `.reveal` class (scroll-driven animation, no JS). Don't hide content behind JS animations.
+- Contact: `/api/contact` sends with Resend only when `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL` are set (see `.env.example`); otherwise it returns 503 and the form shows the LinkedIn fallback. Rate limiting is in-memory and best-effort.

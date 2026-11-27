@@ -36,7 +36,7 @@ export function Section({
           </div>
           {aside}
         </div>
-        <div className="mt-10 sm:mt-12">{children}</div>
+        <div className="reveal mt-10 sm:mt-12">{children}</div>
       </div>
     </section>
   );

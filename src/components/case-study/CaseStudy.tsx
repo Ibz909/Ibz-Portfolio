@@ -237,6 +237,7 @@ export function CaseStudy({ project }: { project: Project }) {
               key={section.id}
               id={section.id}
               aria-labelledby={`${section.id}-heading`}
+              className="reveal"
             >
               <h2
                 id={`${section.id}-heading`}

@@ -279,3 +279,26 @@
 .animate-rise {
   animation: rise-in var(--duration-slow) var(--ease-out-soft) both;
 }
+
+/*
+ * Section reveal: a CSS scroll-driven animation, so it needs no JavaScript,
+ * never delays interaction and never hides content. Browsers without
+ * `animation-timeline` (and anyone preferring reduced motion) simply see
+ * the content in place. Content already on screen at load is shown at once.
+ */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}

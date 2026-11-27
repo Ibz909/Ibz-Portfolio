@@ -1,25 +1,20 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
-import { useTheme } from "next-themes";
 import { useMounted } from "@/hooks/useMounted";
+import { useThemeSwitch } from "@/hooks/useThemeSwitch";
 import { Tooltip } from "@/components/ui/Tooltip";
 
 /** Two-position switch. Visuals follow the <html> class, so no hydration mismatch. */
 export function ThemeToggle() {
-  const { resolvedTheme, setTheme } = useTheme();
+  const { isDark: resolvedDark, switchTheme } = useThemeSwitch();
   const mounted = useMounted();
-  const isDark = !mounted || resolvedTheme !== "light";
+  const isDark = !mounted || resolvedDark;
   const label = mounted
     ? `Switch to ${isDark ? "light" : "dark"} theme`
     : "Toggle theme";
 
-  function toggle() {
-    const root = document.documentElement;
-    root.classList.add("theme-transition");
-    setTheme(isDark ? "light" : "dark");
-    window.setTimeout(() => root.classList.remove("theme-transition"), 300);
-  }
+  const toggle = () => switchTheme("toggle");
 
   return (
     <Tooltip label={label}>

@@ -13,12 +13,7 @@ export function DockNav() {
   const active = useActiveSection(ids, onHome) ?? (onHome ? "home" : null);
 
   return (
-    // From lg the links are centred in the dock, so they stay put while
-    // the name beside the monogram folds away on scroll.
-    <nav
-      aria-label="Main"
-      className="hidden md:block lg:absolute lg:left-1/2 lg:-translate-x-1/2"
-    >
+    <nav aria-label="Main" className="hidden md:block">
       <ul className="flex items-center gap-1">
         {navSections.map((section) => {
           const isActive = active === section.id;

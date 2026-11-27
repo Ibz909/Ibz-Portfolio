@@ -1,5 +1,6 @@
 import { fullName } from "@/data/profile";
 import { DockActions } from "./DockActions";
+import { DockBar } from "./DockBar";
 import { DockBrand } from "./DockBrand";
 import { DockNav } from "./DockNav";
 import { MobileMenu } from "./MobileMenu";
@@ -10,7 +11,7 @@ export function Dock() {
   return (
     <header className="sticky top-(--dock-top) z-40 mt-(--dock-top)">
       <div className="container-site">
-        <div className="relative flex h-(--dock-height) items-center justify-between gap-4 rounded-xl border border-line-strong bg-surface/90 px-3 shadow-dock backdrop-blur-md sm:px-4">
+        <DockBar>
           <DockBrand name={fullName} />
 
           <DockNav />
@@ -26,7 +27,7 @@ export function Dock() {
             <ThemeToggle />
             <MobileMenu />
           </div>
-        </div>
+        </DockBar>
       </div>
     </header>
   );

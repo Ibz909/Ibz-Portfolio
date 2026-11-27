@@ -119,8 +119,13 @@ export function Experience() {
       id="experience"
       eyebrow="Background"
       heading={hasExperience ? "Experience & Education" : "Education"}
+      layout={hasExperience ? "stacked" : "split"}
     >
-      <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <div
+        className={
+          hasExperience ? "grid gap-12 lg:grid-cols-2 lg:gap-16" : "lg:pt-12"
+        }
+      >
         {hasExperience ? (
           <div>
             <p className="mb-6 font-mono text-xs tracking-wide text-fg-muted uppercase">

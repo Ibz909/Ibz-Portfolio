@@ -115,7 +115,7 @@ function ExternalTextLink({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-1.5 text-sm text-fg-secondary underline-offset-4 transition-colors hover:text-fg hover:underline"
+      className="inline-flex min-h-6 items-center gap-1.5 text-sm text-fg-secondary underline-offset-4 transition-colors hover:text-fg hover:underline"
     >
       {children}
       <ExternalLink aria-hidden="true" className="size-3.5" />

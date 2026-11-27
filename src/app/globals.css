@@ -25,7 +25,8 @@
   --surface-raised: #142034;
   --line: #1f2d42;
   --line-strong: #29394f;
-  --line-control: #4a5d78;
+  /* At least 3:1 against every dark surface, for form-field borders (WCAG 1.4.11). */
+  --line-control: #5a6e8a;
 
   --fg: #f1f5f9;
   --fg-secondary: #a4b1c4;
@@ -194,6 +195,8 @@
   html {
     scroll-padding-top: var(--dock-offset);
     -webkit-text-size-adjust: 100%;
+    /* Themed scrollbars (inherited), e.g. for the explorer's tab strip. */
+    scrollbar-color: var(--line-control) transparent;
   }
 
   @media (prefers-reduced-motion: no-preference) {

@@ -25,9 +25,9 @@ export default function OpenGraphImage() {
     >
       <MonogramArt height={56} />
       <div style={{ display: "flex", flexDirection: "column" }}>
-        <div style={{ fontSize: 84, fontWeight: 700, letterSpacing: -3 }}>
-          {site.name}
-        </div>
+        {/* next/og bundles Geist Regular only, so the name is set large
+            rather than bold. */}
+        <div style={{ fontSize: 92, letterSpacing: -3 }}>{site.name}</div>
         <div
           style={{
             marginTop: 20,

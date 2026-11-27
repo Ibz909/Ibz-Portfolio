@@ -12,7 +12,8 @@ async function CopyrightYear() {
   return <>{new Date().getFullYear()}</>;
 }
 
-const linkClass = "text-sm text-fg-secondary transition-colors hover:text-fg";
+const linkClass =
+  "inline-flex min-h-6 items-center text-sm text-fg-secondary transition-colors hover:text-fg";
 
 export function Footer() {
   const elsewhere = [

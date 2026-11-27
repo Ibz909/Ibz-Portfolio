@@ -15,14 +15,16 @@ export function Dock() {
           <Link
             href="/#home"
             className="flex items-center gap-3 rounded-md py-1 pr-2"
-            aria-label={`${fullName}, home`}
           >
             <Monogram className="h-6 w-auto text-fg" />
             <span
               aria-hidden="true"
               className="hidden h-7 w-px bg-line-strong sm:block"
             />
-            <span className="hidden leading-tight sm:block">
+            {/* The name is the link's accessible name at every size (it's
+                only visually hidden on phones), so the name and the visible
+                text always match (WCAG 2.5.3). */}
+            <span className="sr-only leading-tight sm:not-sr-only sm:block">
               <span className="block text-sm font-semibold text-fg">
                 {fullName}
               </span>

@@ -1,5 +1,10 @@
 import { z } from "zod";
 
+// Don't probe for eval-based speed-ups: the Content Security Policy blocks
+// eval, and the probe would log a CSP issue in the console. The schema is
+// tiny, so the interpreted path is just as fast in practice.
+z.config({ jitless: true });
+
 /** Shared by the form (client) and the /api/contact route (server). */
 export const contactLimits = {
   name: { min: 2, max: 100 },

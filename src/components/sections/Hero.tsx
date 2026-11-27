@@ -13,7 +13,7 @@ export function Hero() {
       className="container-site pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28"
     >
       <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-16">
-        <div className="animate-rise">
+        <div className="animate-rise-visible">
           <p className="flex items-center gap-3 text-sm font-medium text-accent-text">
             <span aria-hidden="true" className="h-px w-8 bg-accent" />
             {profile.greeting}

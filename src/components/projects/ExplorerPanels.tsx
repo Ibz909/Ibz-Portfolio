@@ -83,9 +83,9 @@ export function ProjectPanel({ project }: { project: Project }) {
             href={`/projects/${project.slug}`}
             icon={<ArrowRight className="size-4" />}
             className="h-11! px-5!"
-            aria-label={`Learn more about ${project.title}`}
           >
             Learn more
+            <span className="sr-only"> about {project.title}</span>
           </LinkButton>
           {project.repositoryUrl ? (
             <ExternalTextLink href={project.repositoryUrl}>

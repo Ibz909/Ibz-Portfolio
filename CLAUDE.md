@@ -56,3 +56,8 @@ Next.js (App Router) · React · TypeScript (strict) · Tailwind CSS v4 (CSS-fir
 - The palette and terminal share `OverlayDialog` (Radix Dialog + Motion) and the open state in `OverlayProvider`, which also returns focus to the opener.
 - Section reveals are the CSS `.reveal` class (scroll-driven animation, no JS). Don't hide content behind JS animations.
 - Contact: `/api/contact` sends with Resend only when `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL` are set (see `.env.example`); otherwise it returns 503 and the form shows the LinkedIn fallback. Rate limiting is in-memory and best-effort.
+
+## Conventions (added in Phase 8)
+- E2E and accessibility tests live in `tests/e2e` (Playwright + `@axe-core/playwright`), run against a production build on port 3100. Run `npx playwright install chromium` once per machine.
+- Security headers, including a production-only CSP, are in `next.config.ts`. Don't add third-party scripts, fonts or images without updating the CSP. Zod runs `jitless` so it never probes for eval.
+- `src/proxy.ts` returns a real 404 for unknown `/projects/[slug]` paths. It reads `src/data/projects.ts`, so new projects work automatically.

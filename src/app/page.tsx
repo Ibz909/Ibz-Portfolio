@@ -22,8 +22,8 @@ export default function HomePage() {
       <Hero />
       <ShortcutCards />
       <About />
-      <Technologies />
       <ProjectExplorer />
+      <Technologies />
       <Experience />
       <Contact />
     </>

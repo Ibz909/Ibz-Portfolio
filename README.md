@@ -22,7 +22,7 @@ A personal portfolio for Ibrahim Murtaza, Computer Science graduate. It's a fast
 
 ## Features
 
-- **Homepage:** hero with a syntax-highlighted `about-me.ts` window, GitHub, LinkedIn and CV shortcuts, About, Technologies, the Project Explorer, Education, Contact and the footer.
+- **Homepage:** hero with a syntax-highlighted `about-me.ts` window, GitHub, LinkedIn and CV shortcuts, About, the Project Explorer, Technologies, Education, Contact and the footer.
 - **Project Explorer:** real projects plus clearly labelled "Coming soon" slots. The slots are generated from data and disappear as real projects are added. It works with the keyboard (arrow keys, Home and End) and swipes on mobile.
 - **Case studies** (`/projects/[slug]`): built from project data. Sections without content are left out, never padded. The screenshot gallery has a full-screen view that works with the keyboard.
 - **CV page** (`/cv`): a PDF viewer with download links once a CV is added. Until then it shows an honest fallback that points to LinkedIn.

@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import type { AxeResults } from "axe-core";
 
 /** Violation ids with the first few offending elements, for readable failures. */
@@ -10,6 +10,19 @@ const summarise = (results: AxeResults) =>
   }));
 
 const routes = ["/", "/projects/penceplot", "/cv", "/changelog", "/missing"];
+
+/** Dialogs fade in (only movement is removed for reduced motion), so wait
+ * for full opacity before measuring colour contrast. */
+async function waitForOpaqueDialog(page: Page) {
+  await expect
+    .poll(() =>
+      page
+        .locator("[role=dialog]")
+        .last()
+        .evaluate((el) => getComputedStyle(el).opacity),
+    )
+    .toBe("1");
+}
 
 for (const theme of ["dark", "light"] as const) {
   for (const route of routes) {
@@ -38,6 +51,7 @@ test("no axe violations with the palette and terminal open", async ({
   await page.goto("/");
   await page.getByRole("button", { name: "Open command palette" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
+  await waitForOpaqueDialog(page);
   let results = await new AxeBuilder({ page })
     .include("[role=dialog]")
     .analyze();
@@ -46,6 +60,7 @@ test("no axe violations with the palette and terminal open", async ({
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Open terminal" }).click();
   await expect(page.getByRole("dialog", { name: "Terminal" })).toBeVisible();
+  await waitForOpaqueDialog(page);
   results = await new AxeBuilder({ page }).include("[role=dialog]").analyze();
   expect(summarise(results)).toEqual([]);
 });

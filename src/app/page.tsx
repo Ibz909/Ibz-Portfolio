@@ -1,7 +1,6 @@
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { Experience } from "@/components/sections/Experience";
-import { FeaturedProject } from "@/components/sections/FeaturedProject";
 import { Hero } from "@/components/sections/Hero";
 import { ProjectExplorer } from "@/components/sections/ProjectExplorer";
 import { ShortcutCards } from "@/components/sections/ShortcutCards";
@@ -21,11 +20,10 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(personJsonLd()) }}
       />
       <Hero />
-      <FeaturedProject />
       <ShortcutCards />
       <About />
-      <Technologies />
       <ProjectExplorer />
+      <Technologies />
       <Experience />
       <Contact />
     </>

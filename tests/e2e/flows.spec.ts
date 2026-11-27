@@ -32,9 +32,9 @@ test.describe("homepage", () => {
   });
 });
 
-test("the featured project opens its case study", async ({ page }) => {
-  await page.goto("/");
-  await page.getByRole("link", { name: /View project: PencePlot/ }).click();
+test("a project opens its case study from the explorer", async ({ page }) => {
+  await page.goto("/#projects");
+  await page.getByRole("link", { name: "Learn more about PencePlot" }).click();
   await expect(page).toHaveURL(/\/projects\/penceplot$/);
   await expect(
     page.getByRole("heading", { level: 1, name: "PencePlot" }),

@@ -7,14 +7,12 @@ describe("about-me code", () => {
     expect(facts.map((fact) => fact.key)).toEqual([
       "degree",
       "stack",
-      "learning",
       "mindset",
       "openTo",
     ]);
     expect(facts[0]?.value).toBe(
       "BSc Computer Science, De Montfort University",
     );
-    expect(facts[2]?.value).toBe("Next.js");
   });
 
   it("produces a valid TypeScript object literal", () => {

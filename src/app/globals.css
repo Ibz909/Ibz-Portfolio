@@ -1,0 +1,281 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens
+ * -------------
+ * Semantic variables are defined per theme below. Tailwind reads them
+ * through `@theme inline`, so components use names like `bg-surface` and
+ * `text-fg-muted`, never raw colour values.
+ *
+ * Dark is the default (`:root` and `.dark`), so the site is dark even
+ * before JavaScript runs. next-themes adds `.light` when chosen.
+ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant light (&:where(.light, .light *));
+
+:root,
+.dark {
+  color-scheme: dark;
+
+  --bg: #0b1322;
+  --bg-deep: #080f1b;
+  --bg-alt: #101a2a;
+  --surface: #101a2a;
+  --surface-raised: #142034;
+  --line: #1f2d42;
+  --line-strong: #29394f;
+  --line-control: #4a5d78;
+
+  --fg: #f1f5f9;
+  --fg-secondary: #a4b1c4;
+  --fg-muted: #7c8da5;
+
+  --accent: #3b82f6;
+  --accent-text: #60a5fa;
+  --accent-soft: rgb(59 130 246 / 0.12);
+  --accent-softer: rgb(59 130 246 / 0.06);
+  --highlight: #93c5fd;
+  --button: #2563eb;
+  --button-hover: #1d4ed8;
+  --on-button: #ffffff;
+
+  --success: #34d399;
+  --error: #f87171;
+  --focus: #60a5fa;
+
+  --shadow-dock:
+    0 10px 30px -12px rgb(2 6 16 / 0.7), 0 1px 0 0 rgb(255 255 255 / 0.03) inset;
+  --shadow-raised: 0 18px 40px -20px rgb(2 6 16 / 0.8);
+
+  --geometry-plane: rgb(37 99 235 / 0.1);
+  --geometry-grid: rgb(148 163 184 / 0.06);
+
+  /* about-me.ts code window (Shiki css-variables theme) */
+  --code-bg: #0d1726;
+  --code-chrome: #101b2c;
+  --code-line-number: #56677f;
+  --shiki-foreground: #cbd5e1;
+  --shiki-background: transparent;
+  --shiki-token-keyword: #60a5fa;
+  --shiki-token-constant: #93c5fd;
+  --shiki-token-string: #a5c9f5;
+  --shiki-token-string-expression: #a5c9f5;
+  --shiki-token-punctuation: #8a9bb3;
+  --shiki-token-function: #93c5fd;
+  --shiki-token-parameter: #cbd5e1;
+  --shiki-token-comment: #64748b;
+  --shiki-token-link: #93c5fd;
+}
+
+.light {
+  color-scheme: light;
+
+  --bg: #f5f7fa;
+  --bg-deep: #edf1f6;
+  --bg-alt: #eef2f7;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --line: #e1e6ee;
+  --line-strong: #d0d8e3;
+  --line-control: #8592a5;
+
+  --fg: #0e1726;
+  --fg-secondary: #3e4c61;
+  --fg-muted: #56657a;
+
+  --accent: #2563eb;
+  --accent-text: #1d4ed8;
+  --accent-soft: rgb(37 99 235 / 0.09);
+  --accent-softer: rgb(37 99 235 / 0.05);
+  --highlight: #1e40af;
+  --button: #2563eb;
+  --button-hover: #1d4ed8;
+  --on-button: #ffffff;
+
+  --success: #047857;
+  --error: #b91c1c;
+  --focus: #2563eb;
+
+  --shadow-dock:
+    0 1px 2px rgb(15 23 42 / 0.05), 0 8px 24px -12px rgb(15 23 42 / 0.14);
+  --shadow-raised:
+    0 1px 2px rgb(15 23 42 / 0.04), 0 16px 36px -18px rgb(15 23 42 / 0.18);
+
+  --geometry-plane: rgb(37 99 235 / 0.05);
+  --geometry-grid: rgb(15 23 42 / 0.045);
+
+  --code-bg: #0f1a2b;
+  --code-chrome: #132036;
+  --code-line-number: #5f708a;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-deep: var(--bg-deep);
+  --color-bg-alt: var(--bg-alt);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-line-control: var(--line-control);
+  --color-fg: var(--fg);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-fg-muted: var(--fg-muted);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-softer: var(--accent-softer);
+  --color-highlight: var(--highlight);
+  --color-button: var(--button);
+  --color-button-hover: var(--button-hover);
+  --color-on-button: var(--on-button);
+  --color-success: var(--success);
+  --color-error: var(--error);
+  --color-focus: var(--focus);
+  --color-code-bg: var(--code-bg);
+  --color-code-chrome: var(--code-chrome);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  --shadow-dock: var(--shadow-dock);
+  --shadow-raised: var(--shadow-raised);
+}
+
+@theme {
+  /* Type scale: fluid for display sizes, fixed for body. */
+  --text-display: clamp(2.75rem, 1.9rem + 3.6vw, 4.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+  --text-heading: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);
+  --text-heading--line-height: 1.12;
+  --text-heading--letter-spacing: -0.025em;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --text-lead--line-height: 1.65;
+
+  /* Radii: moderate, never pill-heavy. */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-slow: 420ms;
+}
+
+:root {
+  /* Layout */
+  --content-max: 1280px;
+  --gutter: clamp(1.25rem, 0.6rem + 2.6vw, 2.5rem);
+  --space-section: clamp(2.5rem, 1rem + 6.2vw, 7rem);
+  --dock-height: 3.75rem;
+  --dock-top: 0.875rem;
+  --dock-offset: calc(var(--dock-height) + var(--dock-top) + 1.5rem);
+}
+
+@utility container-site {
+  width: 100%;
+  max-width: calc(var(--content-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@utility section-y {
+  padding-block: var(--space-section);
+}
+
+/* Base */
+@layer base {
+  html {
+    scroll-padding-top: var(--dock-offset);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  [id] {
+    scroll-margin-top: var(--dock-offset);
+  }
+}
+
+/* Reduced motion: keep state changes, drop movement. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Smooth theme switch without animating every property on load. */
+.theme-transition,
+.theme-transition * {
+  transition:
+    background-color var(--duration-base) var(--ease-out-soft),
+    border-color var(--duration-base) var(--ease-out-soft),
+    color var(--duration-base) var(--ease-out-soft) !important;
+}
+
+/* about-me.ts: Shiki output with CSS line numbers */
+.code-window pre {
+  counter-reset: line;
+  overflow-x: auto;
+  background: transparent !important;
+}
+
+.code-window .line {
+  counter-increment: line;
+}
+
+.code-window .line::before {
+  content: counter(line);
+  display: inline-block;
+  width: 2ch;
+  margin-right: 1.5rem;
+  text-align: right;
+  color: var(--code-line-number);
+  user-select: none;
+}
+
+/* Hero entrance (CSS only, so it never delays interaction). */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.animate-rise {
+  animation: rise-in var(--duration-slow) var(--ease-out-soft) both;
+}

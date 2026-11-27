@@ -19,6 +19,16 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.title, template: `%s · ${site.name}` },
   description: site.description,
+  applicationName: site.name,
+  authors: [{ name: site.name }],
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    locale: "en_GB",
+    title: site.title,
+    description: site.description,
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
@@ -32,6 +42,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en-GB"
+      // Lets Next.js turn smooth scrolling off during route changes.
+      data-scroll-behavior="smooth"
       className={`dark ${geistSans.variable} ${geistMono.variable} antialiased`}
       suppressHydrationWarning
     >

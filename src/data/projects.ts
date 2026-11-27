@@ -70,6 +70,19 @@ export const projects: Project[] = [
       "A demo data switch with clearly labelled fictional data",
       "Money stored as integer pence and versioned local storage with migrations",
     ],
+    // From the repository's "How it's built" and accessibility notes.
+    architecture:
+      "All data lives in a single React context, and every change is validated with Zod and goes through a pure, tested reducer. Totals such as balances, budget progress and savings are calculated from the records rather than stored, so they can't drift out of sync. Components never touch localStorage directly: they use a DataRepository interface, so a server-backed store could replace it without changing the pages.",
+    designDecisions: [
+      "Money is stored as integer pence, and typed amounts are parsed from their digits, so sums are always exact",
+      "Dates are calendar strings read in local time, so a payment never shifts to another day across timezones",
+      "Recurring dates are counted from the start date, so a payment on 31 January falls on 28 February and then 31 March",
+      "Moving money into a savings goal isn't spending, so it never affects budgets or charts",
+      "Stored data is versioned and upgraded by tested migrations, and records are validated one by one so a damaged record never loses the rest",
+      "CSV exports guard against spreadsheet formula injection",
+      "Budget and goal statuses are written out rather than shown by colour alone, and automated axe-core and contrast checks run in the test suite",
+      "Each page, and the charting library, loads the first time it's needed",
+    ],
     plannedFeatures: [
       "Optional accounts with sync across devices",
       "Full backup and restore covering all data",

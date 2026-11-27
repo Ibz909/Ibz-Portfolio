@@ -21,7 +21,7 @@ export function DockBar({ children }: { children: ReactNode }) {
   return (
     <div
       data-collapsed={collapsed}
-      className="group/dock relative mx-auto flex h-(--dock-height) w-full max-w-(--content-max) items-center justify-between gap-4 rounded-xl border border-line-strong bg-surface/90 px-3 shadow-dock backdrop-blur-md transition-[max-width] duration-(--duration-slow) ease-(--ease-out-soft) sm:px-4 md:max-w-[47rem] lg:max-w-(--content-max) lg:data-[collapsed=true]:max-w-[50rem]"
+      className="group/dock relative mx-auto flex h-(--dock-height) w-full max-w-(--content-max) items-center justify-between gap-4 rounded-xl border border-line-strong bg-surface/90 px-3 shadow-dock backdrop-blur-md transition-[max-width] duration-(--duration-slow) ease-(--ease-out-soft) sm:px-4 md:max-w-[47rem] lg:max-w-(--content-max) lg:data-[collapsed=true]:max-w-[52rem]"
     >
       {children}
     </div>

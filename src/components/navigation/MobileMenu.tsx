@@ -1,9 +1,10 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { Menu, Search, Terminal, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { navSections, sectionHref } from "@/config/navigation";
+import { useOverlay, type OverlayId } from "@/providers/OverlayProvider";
 
 /** Disclosure menu for screens narrower than `lg`. */
 export function MobileMenu() {
@@ -11,6 +12,15 @@ export function MobileMenu() {
   const panelId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const { openOverlay } = useOverlay();
+
+  const openFromMenu = (id: OverlayId) => {
+    setOpen(false);
+    // Focus the menu button first, so closing the overlay returns there
+    // rather than to an item in the now-hidden menu.
+    buttonRef.current?.focus();
+    openOverlay(id);
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -78,6 +88,24 @@ export function MobileMenu() {
             ))}
           </ul>
         </nav>
+        <div className="mt-2 grid grid-cols-2 gap-2 border-t border-line pt-2">
+          <button
+            type="button"
+            onClick={() => openFromMenu("palette")}
+            className="flex min-h-12 items-center justify-center gap-2 rounded-md text-sm text-fg-secondary transition-colors hover:bg-accent-softer hover:text-fg"
+          >
+            <Search aria-hidden="true" className="size-4" />
+            Search
+          </button>
+          <button
+            type="button"
+            onClick={() => openFromMenu("terminal")}
+            className="flex min-h-12 items-center justify-center gap-2 rounded-md text-sm text-fg-secondary transition-colors hover:bg-accent-softer hover:text-fg"
+          >
+            <Terminal aria-hidden="true" className="size-4" />
+            Terminal
+          </button>
+        </div>
       </div>
     </div>
   );

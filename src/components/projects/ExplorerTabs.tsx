@@ -172,7 +172,7 @@ export function ExplorerTabs({
                 aria-hidden={!isSelected}
                 inert={!isSelected}
                 tabIndex={isSelected ? 0 : -1}
-                className={`col-start-1 row-start-1 rounded-lg transition-opacity duration-(--duration-slow) ease-(--ease-out-soft) ${
+                className={`col-start-1 row-start-1 rounded-lg transition-[opacity,visibility] duration-(--duration-slow) ease-(--ease-out-soft) ${
                   isSelected
                     ? "opacity-100"
                     : "pointer-events-none invisible opacity-0"

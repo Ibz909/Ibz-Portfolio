@@ -14,7 +14,7 @@ import {
   type ContactInput,
 } from "@/lib/contact-schema";
 
-type Status = "idle" | "success" | "error" | "unavailable";
+type Status = "idle" | "success" | "error" | "limited" | "unavailable";
 
 interface ContactFormProps {
   /** Whether the server has Resend configured. */
@@ -116,6 +116,15 @@ export function ContactForm({ enabled, linkedinUrl }: ContactFormProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(values),
       });
+      // The server says it isn't configured: show the honest fallback.
+      if (response.status === 503) {
+        setStatus("unavailable");
+        return;
+      }
+      if (response.status === 429) {
+        setStatus("limited");
+        return;
+      }
       if (!response.ok) throw new Error(`Request failed: ${response.status}`);
       reset();
       setStatus("success");
@@ -235,6 +244,16 @@ export function ContactForm({ enabled, linkedinUrl }: ContactFormProps) {
               </a>
               .
             </span>
+          </p>
+        ) : null}
+        {status === "limited" ? (
+          <p className="flex items-start gap-2 rounded-md border border-line-strong bg-surface-raised p-4 text-sm text-fg">
+            <Info
+              aria-hidden="true"
+              className="mt-0.5 size-4 shrink-0 text-accent-text"
+            />
+            You&apos;ve sent several messages in a short time, so this one
+            wasn&apos;t sent. Please try again in a few minutes.
           </p>
         ) : null}
         {status === "unavailable" ? (

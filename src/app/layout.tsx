@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { BackgroundGeometry } from "@/components/layout/BackgroundGeometry";
 import { Footer } from "@/components/layout/Footer";
 import { Dock } from "@/components/navigation/Dock";
+import { Overlays } from "@/components/overlays/Overlays";
 import { site } from "@/config/site";
 import { OverlayProvider } from "@/providers/OverlayProvider";
 import { ThemeProvider } from "@/providers/ThemeProvider";
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               {children}
             </main>
             <Footer />
+            <Overlays />
           </OverlayProvider>
         </ThemeProvider>
       </body>

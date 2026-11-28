@@ -1,4 +1,5 @@
-import { Briefcase, GraduationCap } from "lucide-react";
+import { ArrowRight, Briefcase, GraduationCap } from "lucide-react";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { Section } from "@/components/layout/Section";
 import { TechTagList } from "@/components/ui/TechTag";
@@ -109,8 +110,9 @@ function EducationItem({ entry }: { entry: EducationEntry }) {
 }
 
 /**
- * Shows experience then education. While there are no experience entries
- * the section is about education only, with no empty placeholders.
+ * Shows experience then education, kept short: the CV link beside the
+ * heading has the full detail. While there are no experience entries the
+ * section is about education only, with no empty placeholders.
  */
 export function Experience() {
   const hasExperience = experience.length > 0;
@@ -120,6 +122,18 @@ export function Experience() {
       eyebrow="Background"
       heading={hasExperience ? "Experience & Education" : "Education"}
       layout={hasExperience ? "stacked" : "split"}
+      aside={
+        <Link
+          href="/cv"
+          className="group inline-flex items-center gap-2 rounded-sm text-sm font-medium text-accent-text"
+        >
+          View full CV
+          <ArrowRight
+            aria-hidden="true"
+            className="size-4 transition-transform duration-(--duration-base) ease-(--ease-out-soft) group-hover:translate-x-0.5"
+          />
+        </Link>
+      }
     >
       <div
         className={

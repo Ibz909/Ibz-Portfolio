@@ -71,9 +71,9 @@ describe("terminal commands", () => {
     expect(labels).toContain("Project 2 — Coming soon");
   });
 
-  it("shows education when there's no experience yet", () => {
-    expect(texts(runCommand("experience").lines).join(" ")).toMatch(
-      /De Montfort University/,
+  it("lists roles with their dates", () => {
+    expect(texts(runCommand("experience").lines)).toContain(
+      "IT Intern · RES Group · Aug 2022 – Sep 2024",
     );
   });
 

@@ -147,7 +147,11 @@ const registry: Record<string, CommandDef> = {
           }
         : {
             lines: experience.map((entry) =>
-              text(`${entry.role} · ${entry.organisation}`),
+              text(
+                [entry.role, entry.organisation, formatDateRange(entry.dates)]
+                  .filter(Boolean)
+                  .join(" · "),
+              ),
             ),
           },
   },

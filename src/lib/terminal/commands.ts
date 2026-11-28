@@ -1,3 +1,4 @@
+import { formatDateRange } from "@/lib/dates";
 import { sectionHref } from "@/config/navigation";
 import { site } from "@/config/site";
 import { changelog } from "@/data/changelog";
@@ -91,7 +92,7 @@ const registry: Record<string, CommandDef> = {
       lines: [
         text("visitor"),
         text(
-          `You're browsing the portfolio of ${fullName}, ${profile.aboutMeCode.role.toLowerCase()}.`,
+          `You're browsing the portfolio of ${fullName}, ${profile.descriptors[0]?.toLowerCase() ?? "developer"}.`,
           "muted",
         ),
       ],
@@ -146,7 +147,11 @@ const registry: Record<string, CommandDef> = {
           }
         : {
             lines: experience.map((entry) =>
-              text(`${entry.role} · ${entry.organisation}`),
+              text(
+                [entry.role, entry.organisation, formatDateRange(entry.dates)]
+                  .filter(Boolean)
+                  .join(" · "),
+              ),
             ),
           },
   },
@@ -291,9 +296,14 @@ const registry: Record<string, CommandDef> = {
 };
 
 function educationLines(): Line[] {
-  return education.map((entry) =>
-    text(`${entry.degree} ${entry.subject} · ${entry.institution}`),
-  );
+  return education.map((entry) => {
+    const dates = formatDateRange(entry.dates);
+    return text(
+      [`${entry.degree} ${entry.subject}`, entry.institution, dates]
+        .filter(Boolean)
+        .join(" · "),
+    );
+  });
 }
 
 export function visibleCommands(): string[] {

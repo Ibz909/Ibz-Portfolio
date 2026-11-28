@@ -17,7 +17,10 @@ export type TechId =
   | "github"
   | "claude-code"
   | "nextjs"
-  | "local-storage";
+  | "local-storage"
+  | "servicenow"
+  | "sharepoint"
+  | "azure";
 
 /** Where a technology has been used. Only set when confirmed. */
 export type TechContext = "university" | "personal-project" | "exploring";
@@ -116,11 +119,22 @@ export interface ApproachItem {
   description: string;
 }
 
-/** The object shown in the hero's `about-me.ts` window. */
+/**
+ * Hand-written facts for the hero's `about-me.ts` window. The degree and
+ * "currently learning" lines are derived from education and skills data.
+ */
 export interface AboutMeCode {
-  role: string;
-  focus: string[];
+  stack: TechId[];
   mindset: string;
+  openTo: string;
+}
+
+/** One line of the `about-me.ts` object. */
+export interface AboutMeFact {
+  key: string;
+  /** Plain label for the screen-reader version. */
+  label: string;
+  value: string | readonly string[];
 }
 
 export interface Profile {

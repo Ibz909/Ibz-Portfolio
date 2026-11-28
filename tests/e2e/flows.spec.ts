@@ -22,9 +22,9 @@ test.describe("homepage", () => {
     ).toBeInViewport();
   });
 
-  test("Explore My Work scrolls to the Project Explorer", async ({ page }) => {
+  test("View projects scrolls to the Project Explorer", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("link", { name: /Explore My Work/ }).click();
+    await page.getByRole("link", { name: /^View projects/ }).click();
     await expect(page).toHaveURL(/#projects$/);
     await expect(
       page.getByRole("heading", { level: 2, name: "Project Explorer" }),
@@ -168,10 +168,18 @@ test("unknown routes return a helpful 404", async ({ page }) => {
   }
 });
 
-test("CV and changelog pages show honest fallbacks", async ({ page }) => {
+test("the CV is served and the changelog shows its fallback", async ({
+  page,
+}) => {
   await page.goto("/cv");
-  await expect(page.getByText("My CV is being updated")).toBeVisible();
-  await expect(page.getByRole("link", { name: /Download/ })).toHaveCount(0);
+  const download = page.getByRole("link", { name: /Download PDF/ });
+  await expect(download).toHaveAttribute(
+    "href",
+    "/documents/ibrahim-murtaza-cv.pdf",
+  );
+  const pdf = await page.request.get("/documents/ibrahim-murtaza-cv.pdf");
+  expect(pdf.ok()).toBe(true);
+  expect(pdf.headers()["content-type"]).toContain("application/pdf");
   await page.goto("/changelog");
   await expect(page.getByText(/starts with version 1.0.0/)).toBeVisible();
 });

@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { LinkButton } from "@/components/ui/LinkButton";
 import { sectionHref } from "@/config/navigation";
+import { getAboutMeFacts } from "@/lib/about-me-code";
 import { profile } from "@/data/profile";
 import { CodeWindow } from "./CodeWindow";
 import { RotatingDescriptor } from "./RotatingDescriptor";
@@ -33,13 +34,13 @@ export function Hero() {
               href={sectionHref("projects")}
               icon={<ArrowRight className="size-4" />}
             >
-              Explore My Work
+              View projects
             </LinkButton>
           </div>
         </div>
 
         <div className="animate-rise [animation-delay:120ms] lg:pl-4">
-          <CodeWindow code={profile.aboutMeCode} />
+          <CodeWindow facts={getAboutMeFacts()} />
         </div>
       </div>
     </section>

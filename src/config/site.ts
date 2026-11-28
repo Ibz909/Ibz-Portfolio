@@ -19,9 +19,9 @@ export const site = {
   cv: {
     label: "View CV",
     description: "Explore my experience, education and skills.",
-    available: false,
+    available: true,
     path: "/documents/ibrahim-murtaza-cv.pdf",
-    lastUpdated: undefined as string | undefined,
+    lastUpdated: "2026-11-28" as string | undefined,
   },
   contact: {
     email: undefined as string | undefined,

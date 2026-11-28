@@ -35,7 +35,7 @@ Next.js (App Router) · React · TypeScript (strict) · Tailwind CSS v4 (CSS-fir
 - Use blue accents strategically. Use cards and pill tags sparingly, generous section spacing (SPEC §9), monospace only for technical details.
 - Homepage order: dock → hero → GitHub/LinkedIn/CV cards → About → Project Explorer → Technologies → Experience & Education → Contact → footer. The Featured Project section is removed from the page for now (component kept in `src/components/sections/FeaturedProject.tsx`).
 - Nav order matches scroll order: `/home /about /projects /experience /contact`.
-- "Explore My Work" scrolls to the **Project Explorer**.
+- "View projects" (the hero button) scrolls to the **Project Explorer**.
 - Meet WCAG 2.2 AA, respect `prefers-reduced-motion`, and make sure the terminal, command palette and Easter eggs never hold content that isn't available elsewhere.
 
 ## Quality

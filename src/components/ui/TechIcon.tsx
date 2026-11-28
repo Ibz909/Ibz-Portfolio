@@ -1,4 +1,10 @@
-import { HardDrive } from "lucide-react";
+import {
+  Cloud,
+  FolderOpen,
+  HardDrive,
+  Workflow,
+  type LucideIcon,
+} from "lucide-react";
 import {
   siClaude,
   siCss,
@@ -40,6 +46,14 @@ const brands: Partial<Record<TechId, BrandEntry>> = {
   nextjs: { icon: siNextdotjs },
 };
 
+/** Technologies with no Simple Icons mark get a plain, generic icon. */
+const generic: Partial<Record<TechId, LucideIcon>> = {
+  "local-storage": HardDrive,
+  servicenow: Workflow,
+  sharepoint: FolderOpen,
+  azure: Cloud,
+};
+
 /**
  * Technology logo. Brand marks come from Simple Icons (imported one by
  * one); anything without a brand mark uses a Lucide icon. Decorative:
@@ -54,8 +68,12 @@ export function TechIcon({
 }) {
   const brand = brands[id];
   if (!brand) {
+    const Icon = generic[id] ?? HardDrive;
     return (
-      <HardDrive aria-hidden="true" className={`${className} text-fg-muted`} />
+      <Icon
+        aria-hidden="true"
+        className={`${className} shrink-0 text-fg-muted`}
+      />
     );
   }
 

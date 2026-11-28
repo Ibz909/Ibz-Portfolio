@@ -19,6 +19,10 @@ export const technologies: Record<TechId, Technology> = {
   },
   nextjs: { id: "nextjs", label: "Next.js", contexts: ["exploring"] },
   "local-storage": { id: "local-storage", label: "Local storage" },
+  // From the RES Group IT internships (CV).
+  servicenow: { id: "servicenow", label: "ServiceNow" },
+  sharepoint: { id: "sharepoint", label: "SharePoint" },
+  azure: { id: "azure", label: "Microsoft Azure" },
 };
 
 /** The toolkit section. Only confirmed technologies are listed. */
@@ -34,6 +38,11 @@ export const toolkit: ToolkitGroup[] = [
     items: ["react", "tailwindcss"],
   },
   { id: "tools", title: "Tools", items: ["vite", "git", "github"] },
+  {
+    id: "it-platforms",
+    title: "IT platforms",
+    items: ["servicenow", "sharepoint", "azure"],
+  },
   { id: "ai", title: "AI-assisted development", items: ["claude-code"] },
   { id: "exploring", title: "Currently exploring", items: ["nextjs"] },
 ];

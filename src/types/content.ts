@@ -17,7 +17,10 @@ export type TechId =
   | "github"
   | "claude-code"
   | "nextjs"
-  | "local-storage";
+  | "local-storage"
+  | "servicenow"
+  | "sharepoint"
+  | "azure";
 
 /** Where a technology has been used. Only set when confirmed. */
 export type TechContext = "university" | "personal-project" | "exploring";

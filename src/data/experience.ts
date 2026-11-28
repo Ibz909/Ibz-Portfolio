@@ -27,6 +27,6 @@ export const experience: ExperienceEntry[] = [
     achievements: [
       "RES Group PACE Award for collaboration, nominated by my team.",
     ],
-    technologies: ["react"],
+    technologies: ["servicenow", "sharepoint", "azure", "react"],
   },
 ];

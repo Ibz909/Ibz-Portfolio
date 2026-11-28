@@ -9,7 +9,7 @@ export function Technologies() {
       id="technologies"
       eyebrow="Technologies"
       heading="My technical toolkit."
-      intro="Languages, frameworks and tools I use to turn ideas into applications."
+      intro="The languages, frameworks, tools and platforms I build and work with."
     >
       <dl className="divide-y divide-line border-t border-line">
         {toolkit.map((group) => (

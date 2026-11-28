@@ -107,6 +107,6 @@ describe("terminal commands", () => {
 
   it("answers the hidden commands", () => {
     expect(texts(runCommand("sudo").lines)[0]).toMatch(/sudoers/);
-    expect(texts(runCommand("music").lines)[0]).toMatch(/hip hop/);
+    expect(texts(runCommand("music").lines)[0]).toBe("Good code. Good music.");
   });
 });

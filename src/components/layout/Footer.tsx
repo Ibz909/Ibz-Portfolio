@@ -47,10 +47,10 @@ export function Footer() {
             {profile.footerLine}
           </p>
           {profile.musicNote ? (
-            <p className="mt-5 flex max-w-xs items-start gap-2.5 text-sm text-fg-muted">
+            <p className="mt-5 flex max-w-xs items-center gap-2.5 text-sm text-fg-muted">
               <Headphones
                 aria-hidden="true"
-                className="mt-0.5 size-4 shrink-0 text-accent-text"
+                className="size-4 shrink-0 text-accent-text"
               />
               {profile.musicNote}
             </p>

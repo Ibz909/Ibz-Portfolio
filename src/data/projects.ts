@@ -226,7 +226,7 @@ export const projects: Project[] = [
     summary:
       "The site you're on: a fast, accessible developer portfolio with a project explorer, case studies, a command palette and a small terminal, built with Next.js and TypeScript.",
     description:
-      "A personal portfolio built as a product in its own right. It has dark and light themes, a project explorer, a case study page for each project, a command palette, a terminal and a contact form that never pretends to send. The repository is private and the site isn't deployed yet.",
+      "A personal portfolio built as a product in its own right. It has dark and light themes, a project explorer, a case study page for each project, a command palette, a terminal and contact options that always work. The repository is private and the site isn't deployed yet.",
     category: "Developer portfolio",
     technologies: ["nextjs", "react", "typescript", "tailwindcss"],
     status: "in-development",
@@ -281,7 +281,7 @@ export const projects: Project[] = [
       "A command palette (⌘K or Ctrl K) for sections, projects, links and the theme",
       "A terminal with commands such as help, about, projects and skills, plus history and Tab completion",
       "Dark and light themes, remembered between visits with no flash of the wrong theme",
-      "A contact form validated on the client and the server, with a honeypot and rate limiting",
+      "Email, LinkedIn and GitHub contact links, plus a message form validated on the client and the server, with a honeypot and rate limiting, that appears once email sending is set up",
       "A CV page with a preview and download, a changelog and a custom 404 page",
       "Per-page metadata, a generated Open Graph image, a sitemap and structured data",
     ],
@@ -291,7 +291,7 @@ export const projects: Project[] = [
       "Components never hard-code personal content: adding a project to the data creates its card, case study page and sitemap entry",
       'Empty explorer slots show a clearly labelled "Coming soon" state, generated from data so they disappear as projects are added',
       "The terminal and command palette are shortcuts: everything in them is also on the page",
-      "The contact form never pretends to send: without email set up, it says so and points to LinkedIn",
+      "The message form only appears once email sending is set up, so visitors never meet a form that can't send",
       "Sections are revealed with CSS scroll-driven animation, so content is never hidden behind JavaScript, and motion respects reduced-motion settings",
       "A Content Security Policy and security headers in production, and a real 404 for unknown project pages",
       "Built to meet WCAG 2.2 AA, with end-to-end and axe accessibility tests run against a production build",

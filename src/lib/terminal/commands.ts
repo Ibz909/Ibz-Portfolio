@@ -211,7 +211,11 @@ const registry: Record<string, CommandDef> = {
           href: socials.linkedin.href,
           external: true,
         },
-        { kind: "link", label: "Contact form", href: sectionHref("contact") },
+        {
+          kind: "link",
+          label: "Contact section",
+          href: sectionHref("contact"),
+        },
       ],
     }),
   },

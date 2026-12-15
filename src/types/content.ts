@@ -155,8 +155,6 @@ export interface Profile {
   musicNote?: string;
   /** Opening line of the Contact section. */
   contactIntro: string;
-  /** Short line in the footer. */
-  footerLine: string;
   aboutMeCode: AboutMeCode;
 }
 

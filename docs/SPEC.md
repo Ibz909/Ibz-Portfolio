@@ -339,7 +339,7 @@ It posts to `/api/contact`, which uses Resend. Keep secrets server-only and docu
 
 ## 24. Footer
 
-The footer is compact. It contains the monogram and name, a short line (for example "Designed with purpose. Built with curiosity."), nav links, GitHub, LinkedIn, CV, changelog, copyright and an optional version number. The music detail can go here, and it has no play button. No promotional tone and no rows of cards.
+The footer is compact. It contains the monogram and name, nav links, GitHub, LinkedIn, CV, changelog, copyright and an optional version number. The music detail can go here, and it has no play button. No promotional tone and no rows of cards.
 
 ## 25. Changelog
 

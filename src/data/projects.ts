@@ -219,4 +219,95 @@ export const projects: Project[] = [
       "A plain-English search that needs no AI",
     ],
   },
+  {
+    id: "portfolio",
+    slug: "portfolio",
+    title: "This portfolio",
+    summary:
+      "The site you're on: a fast, accessible developer portfolio with a project explorer, case studies, a command palette and a small terminal, built with Next.js and TypeScript.",
+    description:
+      "A personal portfolio built as a product in its own right. It has dark and light themes, a project explorer, a case study page for each project, a command palette, a terminal and a contact form that never pretends to send. The repository is private and the site isn't deployed yet.",
+    category: "Developer portfolio",
+    technologies: ["nextjs", "react", "typescript", "tailwindcss"],
+    status: "in-development",
+    featured: false,
+    thumbnail: "/images/projects/portfolio/home-dark.jpg",
+    // The site's own favicon (src/app/icon.svg).
+    icon: "/images/projects/portfolio/icon.svg",
+    // Real screenshots of this site, captured from a local production build.
+    screenshots: [
+      {
+        src: "/images/projects/portfolio/home-dark.jpg",
+        alt: "The portfolio's homepage in the dark theme: the floating dock, the hero with an about-me.ts code window, and GitHub, LinkedIn and CV shortcut cards",
+        width: 1200,
+        height: 750,
+        caption: "Homepage, dark theme",
+        theme: "dark",
+        device: "desktop",
+      },
+      {
+        src: "/images/projects/portfolio/home-light.jpg",
+        alt: "The same homepage in the light theme, with a pale background, dark text and the code window kept dark",
+        width: 1200,
+        height: 750,
+        caption: "Homepage, light theme",
+        theme: "light",
+        device: "desktop",
+      },
+      {
+        src: "/images/projects/portfolio/terminal-dark.jpg",
+        alt: "The terminal open over the homepage, listing commands such as about, projects, skills, experience, cv and theme",
+        width: 1200,
+        height: 750,
+        caption: "The terminal after running help",
+        theme: "dark",
+        device: "desktop",
+      },
+      {
+        src: "/images/projects/portfolio/mobile-dark.jpg",
+        alt: "The homepage on a phone in the dark theme, with the compact dock, the hero and the code window",
+        width: 720,
+        height: 1558,
+        caption: "Homepage on a phone",
+        theme: "dark",
+        device: "mobile",
+      },
+    ],
+    motivation:
+      "I wanted one place where recruiters, hiring managers and engineers can quickly see who I am, what I can build, which technologies I've used and how to reach me. The site is itself a portfolio project, so it had to show technical ability and design awareness, and feel like a carefully designed product rather than a template or an online CV.",
+    implementedFeatures: [
+      "A floating dock with section links that shrinks as you scroll, and a menu on phones",
+      "A project explorer that works with the keyboard and swipes, with case study pages built from project data",
+      "A command palette (⌘K or Ctrl K) for sections, projects, links and the theme",
+      "A terminal with commands such as help, about, projects and skills, plus history and Tab completion",
+      "Dark and light themes, remembered between visits with no flash of the wrong theme",
+      "A contact form validated on the client and the server, with a honeypot and rate limiting",
+      "A CV page with a preview and download, a changelog and a custom 404 page",
+      "Per-page metadata, a generated Open Graph image, a sitemap and structured data",
+    ],
+    architecture:
+      "Built with the Next.js App Router, using server components by default and client components only where there's interaction: the dock, explorer, palette, terminal, theme switch and contact form. Personal content lives in typed data files, and design tokens are CSS variables in Tailwind CSS v4, so one set of values switches between the themes. The contact form posts to a route handler that validates with Zod and sends through Resend when it's configured. Code highlighting with Shiki runs on the server, so no highlighter is sent to the browser.",
+    designDecisions: [
+      "Components never hard-code personal content: adding a project to the data creates its card, case study page and sitemap entry",
+      'Empty explorer slots show a clearly labelled "Coming soon" state, generated from data so they disappear as projects are added',
+      "The terminal and command palette are shortcuts: everything in them is also on the page",
+      "The contact form never pretends to send: without email set up, it says so and points to LinkedIn",
+      "Sections are revealed with CSS scroll-driven animation, so content is never hidden behind JavaScript, and motion respects reduced-motion settings",
+      "A Content Security Policy and security headers in production, and a real 404 for unknown project pages",
+      "Built to meet WCAG 2.2 AA, with end-to-end and axe accessibility tests run against a production build",
+    ],
+    personalContributions: [
+      "Wrote the specification: the audience, design direction, page structure and content rules",
+      "Supplied all the personal content, from my background and CV to the project details",
+      "Reviewed and approved each phase and every change before it was merged",
+      "Shaped the design through review, such as the compact dock and the order of the homepage sections",
+    ],
+    aiAssistance:
+      "Built with Claude Code in phases, each planned and approved before the next began. The content rules in the specification keep the AI from inventing anything: every detail on the site comes from me, my CV or my project repositories.",
+    plannedFeatures: [
+      "Deploy the site with its own domain",
+      "Connect the contact form to email",
+      "Add new projects as I build them",
+    ],
+  },
 ];

@@ -226,11 +226,12 @@ export const projects: Project[] = [
     summary:
       "The site you're on: a fast, accessible developer portfolio with a project explorer, case studies, a command palette and a small terminal, built with Next.js and TypeScript.",
     description:
-      "A personal portfolio built as a product in its own right. It has dark and light themes, a project explorer, a case study page for each project, a command palette, a terminal and contact options that always work. It's hosted on Vercel and redeploys automatically from GitHub. The repository is private.",
+      "A personal portfolio built as a product in its own right. It has dark and light themes, a project explorer, a case study page for each project, a command palette, a terminal and contact options that always work. It's hosted on Vercel and redeploys automatically from GitHub, and the code is public.",
     category: "Developer portfolio",
     technologies: ["nextjs", "react", "typescript", "tailwindcss"],
     status: "in-development",
     featured: false,
+    repositoryUrl: "https://github.com/Ibz909/Ibz-Portfolio",
     liveDemoUrl: "https://ibz-portfolio.vercel.app",
     thumbnail: "/images/projects/portfolio/home-dark.jpg",
     // The site's own favicon (src/app/icon.svg).

@@ -8,22 +8,40 @@ import { ProjectPreview } from "./ProjectPreview";
 const iconBox =
   "grid size-10 shrink-0 place-items-center overflow-hidden rounded-md border border-line-strong bg-bg-deep";
 
+/**
+ * The project's own app icon when it has one; otherwise a crop of its
+ * thumbnail, or a generic folder icon.
+ */
 export function ProjectTab({ project }: { project: Project }) {
   return (
     <>
-      <span className={iconBox}>
-        {project.thumbnail ? (
-          <Image
-            src={project.thumbnail}
-            alt=""
-            width={40}
-            height={40}
-            className="size-full object-cover object-left-top"
-          />
-        ) : (
-          <FolderGit2 aria-hidden="true" className="size-4 text-fg-secondary" />
-        )}
-      </span>
+      {project.icon ? (
+        <Image
+          src={project.icon}
+          alt=""
+          width={40}
+          height={40}
+          unoptimized={project.icon.endsWith(".svg")}
+          className="size-10 shrink-0 rounded-md"
+        />
+      ) : (
+        <span className={iconBox}>
+          {project.thumbnail ? (
+            <Image
+              src={project.thumbnail}
+              alt=""
+              width={40}
+              height={40}
+              className="size-full object-cover object-left-top"
+            />
+          ) : (
+            <FolderGit2
+              aria-hidden="true"
+              className="size-4 text-fg-secondary"
+            />
+          )}
+        </span>
+      )}
       <span className="min-w-0">
         <span className="block truncate font-medium text-fg">
           {project.title}

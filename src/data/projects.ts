@@ -28,6 +28,8 @@ export const projects: Project[] = [
     repositoryUrl: "https://github.com/Ibz909/PencePlot",
     liveDemoUrl: "https://ibz909.github.io/PencePlot/",
     thumbnail: "/images/projects/penceplot/overview-light.jpg",
+    // The app's own favicon, from the repository.
+    icon: "/images/projects/penceplot/icon.svg",
     // Real screenshots from the repository (Dec 2026). They show the live
     // site's demo mode, which uses clearly labelled fictional data.
     screenshots: [
@@ -150,6 +152,8 @@ export const projects: Project[] = [
     repositoryUrl: "https://github.com/Ibz909/History-Globe",
     liveDemoUrl: "https://ibz909.github.io/History-Globe/",
     thumbnail: "/images/projects/timebyglobe/explorer-globe.jpg",
+    // The app's own icon, from the repository (frontend/public/icon-192.png).
+    icon: "/images/projects/timebyglobe/icon.png",
     // Real screenshots from the repository (Dec 2026). Map and image
     // credits are visible in each one.
     screenshots: [

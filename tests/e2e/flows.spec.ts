@@ -68,8 +68,12 @@ test("explorer selection works with clicks and arrow keys", async ({
   await expect(
     panel.getByRole("link", { name: "Learn more about This portfolio" }),
   ).toHaveAttribute("href", "/projects/portfolio");
-  // Private repo and not deployed yet, so no Source or Live demo links.
-  await expect(panel.getByRole("link")).toHaveCount(1);
+  // The repo is private, so there's a Live demo link but no Source link.
+  await expect(panel.getByRole("link", { name: /Live demo/ })).toHaveAttribute(
+    "href",
+    "https://ibz-portfolio.vercel.app",
+  );
+  await expect(panel.getByRole("link")).toHaveCount(2);
 
   await page.keyboard.press("ArrowLeft");
   await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");

@@ -226,11 +226,12 @@ export const projects: Project[] = [
     summary:
       "The site you're on: a fast, accessible developer portfolio with a project explorer, case studies, a command palette and a small terminal, built with Next.js and TypeScript.",
     description:
-      "A personal portfolio built as a product in its own right. It has dark and light themes, a project explorer, a case study page for each project, a command palette, a terminal and contact options that always work. The repository is private and the site isn't deployed yet.",
+      "A personal portfolio built as a product in its own right. It has dark and light themes, a project explorer, a case study page for each project, a command palette, a terminal and contact options that always work. It's hosted on Vercel and redeploys automatically from GitHub. The repository is private.",
     category: "Developer portfolio",
     technologies: ["nextjs", "react", "typescript", "tailwindcss"],
     status: "in-development",
     featured: false,
+    liveDemoUrl: "https://ibz-portfolio.vercel.app",
     thumbnail: "/images/projects/portfolio/home-dark.jpg",
     // The site's own favicon (src/app/icon.svg).
     icon: "/images/projects/portfolio/icon.svg",
@@ -305,7 +306,7 @@ export const projects: Project[] = [
     aiAssistance:
       "Built with Claude Code in phases, each planned and approved before the next began. The content rules in the specification keep the AI from inventing anything: every detail on the site comes from me, my CV or my project repositories.",
     plannedFeatures: [
-      "Deploy the site with its own domain",
+      "Move the site to its own domain",
       "Connect the contact form to email",
       "Add new projects as I build them",
     ],

@@ -8,6 +8,7 @@ describe("sitemap", () => {
       "/",
       "/projects/penceplot",
       "/projects/timebyglobe",
+      "/projects/portfolio",
       "/cv",
       "/changelog",
     ]);

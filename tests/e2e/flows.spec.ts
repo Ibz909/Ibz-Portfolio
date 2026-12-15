@@ -46,7 +46,7 @@ test("a project opens its case study from the explorer", async ({ page }) => {
   await expect(page).toHaveURL(/\/#projects$/);
 });
 
-test("explorer selection works, and coming-soon slots have no links", async ({
+test("explorer selection works with clicks and arrow keys", async ({
   page,
 }) => {
   await page.goto("/#projects");
@@ -63,9 +63,13 @@ test("explorer selection works, and coming-soon slots have no links", async ({
   ).toHaveAttribute("href", "/projects/timebyglobe");
 
   await tabs.nth(2).click();
-  const panel = page.getByRole("tabpanel", { name: /Project 3/ });
+  const panel = page.getByRole("tabpanel", { name: /This portfolio/ });
   await expect(panel).toBeVisible();
-  await expect(panel.getByRole("link")).toHaveCount(0);
+  await expect(
+    panel.getByRole("link", { name: "Learn more about This portfolio" }),
+  ).toHaveAttribute("href", "/projects/portfolio");
+  // Private repo and not deployed yet, so no Source or Live demo links.
+  await expect(panel.getByRole("link")).toHaveCount(1);
 
   await page.keyboard.press("ArrowLeft");
   await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
@@ -107,7 +111,7 @@ test("the palette and terminal open, run and close", async ({ page }) => {
   const log = terminal.getByRole("log");
   await expect(log).toContainText("PencePlot — Personal finance tracker");
   await expect(log).toContainText("TimeByGlobe — Interactive historical atlas");
-  await expect(log).toContainText("Project 3 — Coming soon");
+  await expect(log).toContainText("This portfolio — Developer portfolio");
 
   await input.fill("nope");
   await input.press("Enter");
@@ -205,6 +209,7 @@ test("pages load without console errors or CSP violations", async ({
     "/",
     "/projects/penceplot",
     "/projects/timebyglobe",
+    "/projects/portfolio",
     "/cv",
     "/changelog",
   ]) {

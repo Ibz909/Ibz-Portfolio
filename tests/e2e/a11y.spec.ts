@@ -13,6 +13,7 @@ const routes = [
   "/",
   "/projects/penceplot",
   "/projects/timebyglobe",
+  "/projects/portfolio",
   "/cv",
   "/changelog",
   "/missing",

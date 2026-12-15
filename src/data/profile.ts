@@ -42,7 +42,6 @@ export const profile: Profile = {
   musicNote: "Good code. Good music.",
   contactIntro:
     "I'm looking for graduate and junior roles in software and front-end development. If you'd like to talk about an opportunity, a project or anything on this site, I'd be glad to hear from you.",
-  footerLine: "Designed with purpose. Built with curiosity.",
   aboutMeCode: {
     stack: ["react", "typescript", "tailwindcss"],
     mindset: "Build, learn and improve.",

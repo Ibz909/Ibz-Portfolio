@@ -43,11 +43,8 @@ export function Footer() {
             <Monogram className="h-6 w-auto text-fg" />
             <span className="font-semibold text-fg">{fullName}</span>
           </Link>
-          <p className="mt-4 max-w-xs text-sm text-fg-secondary">
-            {profile.footerLine}
-          </p>
           {profile.musicNote ? (
-            <p className="mt-5 flex max-w-xs items-center gap-2.5 text-sm text-fg-muted">
+            <p className="mt-4 flex max-w-xs items-center gap-2.5 text-sm text-fg-muted">
               <Headphones
                 aria-hidden="true"
                 className="size-4 shrink-0 text-accent-text"

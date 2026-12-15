@@ -258,17 +258,51 @@ Never commit `.env.local`. The `.gitignore` already excludes `.env*` files, exce
 
 ## Deploying to Vercel
 
-1. Push the repository to GitHub (already done for `Ibz909/Ibz-Portfolio`).
-2. In Vercel, choose **Add New → Project** and import the repository. Vercel detects Next.js, and the default build command (`npm run build`) and output need no changes.
-3. Under **Settings → Environment Variables**, add `NEXT_PUBLIC_SITE_URL` with your production URL, and the three Resend variables if you want the contact form to send.
-4. Deploy. Afterwards, add a custom domain under **Settings → Domains** if you have one, update `NEXT_PUBLIC_SITE_URL` to match, and redeploy.
-5. After the first deploy:
-   - check the site in both themes and on a phone
-   - send a test message through the contact form
-   - check that `/sitemap.xml` and `/robots.txt` use the real domain
-   - add a `1.0.0` entry to the changelog
+Vercel is the company behind Next.js. It builds the site from GitHub and hosts it. Its **Hobby** plan is free, and everything below stays on free plans.
 
-Every push to `main` triggers a production deploy, and each pull request gets a preview deployment. Security headers, including a Content Security Policy, are set in [`next.config.ts`](next.config.ts). If you add third-party scripts, fonts or images, update the CSP there.
+### What's free, and what isn't
+
+| Item                                      | Cost               | Notes                                                                                                                                                                                                                                               |
+| ----------------------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Vercel Hobby plan                         | Free               | Includes 100 GB of data transfer and 1 million function calls a month, far more than a portfolio uses. If a limit is ever reached, Hobby pauses the feature until the period resets; it never bills you, and you can't add usage without upgrading. |
+| `*.vercel.app` address                    | Free               | For example `ibz-portfolio.vercel.app`.                                                                                                                                                                                                             |
+| Private GitHub repo                       | Free               | Hobby can deploy private repos owned by your personal account (not a GitHub organisation). Commits must be authored by you, the Hobby account's owner.                                                                                              |
+| Custom domain (e.g. `ibrahimmurtaza.dev`) | Optional, **paid** | You buy the domain from a registrar, often around £10 a year. Not needed.                                                                                                                                                                           |
+| Contact form email (Resend)               | Optional           | Resend's free plan allows 100 emails a day, but it only sends from a domain you own, so it needs a paid domain. Without it, the form shows its LinkedIn fallback and never pretends to send.                                                        |
+
+Don't click **Upgrade to Pro**, start a Pro trial, or add paid add-ons, and the account stays free.
+
+### First deploy (about 10 minutes)
+
+1. Go to [vercel.com/signup](https://vercel.com/signup), choose the **Hobby** plan, and **Continue with GitHub** using your `Ibz909` account.
+2. Allow Vercel's GitHub app to access the repository. Choosing **Only select repositories** and picking `Ibz-Portfolio` is enough.
+3. On the dashboard, choose **Add New… → Project**, then **Import** next to `Ibz-Portfolio`.
+4. Leave everything as detected: framework **Next.js**, root directory `./`, build command `npm run build`. Don't add any environment variables yet.
+5. Choose **Deploy**. The build takes a minute or two, then Vercel shows your address, such as `ibz-portfolio.vercel.app`.
+
+The sitemap, robots file, social previews and canonical links use that address automatically, through Vercel's `VERCEL_PROJECT_PRODUCTION_URL` variable. If they still show `localhost`, open **Settings → Environment Variables**, make sure **Enable access to System Environment Variables** is ticked, and redeploy.
+
+### After the first deploy
+
+- Open the site in both themes and on a phone.
+- Check `/sitemap.xml` and `/robots.txt` show the real address.
+- Try the contact form: it should show the LinkedIn fallback.
+- Add a `1.0.0` entry to the changelog in `src/data/changelog.ts`.
+
+### Day to day
+
+- **Every merge to `main` deploys automatically.** Nothing else to do.
+- **Every pull request gets a preview link.** Vercel comments it on the PR, so you can check a change before merging. Previews aren't your public address.
+- **If a build fails**, the live site keeps the last working version. The build log is under **Deployments** in the dashboard.
+- **To roll back**, open **Deployments**, find the last good production deployment and use its **⋯** menu to roll back to it.
+- **Environment variables** are under **Settings → Environment Variables**. A change only applies after the next deploy.
+
+### Optional, later
+
+- **Custom domain:** buy one, add it under **Settings → Domains** and follow the DNS instructions. Then set `NEXT_PUBLIC_SITE_URL` to `https://your-domain` and redeploy.
+- **Contact form email:** needs a custom domain. Create a free [Resend](https://resend.com) account, verify the domain, then add `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL` (see `.env.example`) and redeploy.
+
+Security headers, including a Content Security Policy, are set in [`next.config.ts`](next.config.ts). If you add third-party scripts, fonts or images, update the CSP there. On preview links, the CSP blocks Vercel's feedback toolbar; that only adds console messages and doesn't affect the site.
 
 ## Known limitations
 

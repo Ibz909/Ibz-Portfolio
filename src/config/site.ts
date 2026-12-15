@@ -35,6 +35,7 @@ export const site = {
     lastUpdated: "2026-11-28" as string | undefined,
   },
   contact: {
-    email: undefined as string | undefined,
+    /** Shown as an Email link in Contact and the terminal. Also on the CV. */
+    email: "iby909@gmail.com" as string | undefined,
   },
 } as const;

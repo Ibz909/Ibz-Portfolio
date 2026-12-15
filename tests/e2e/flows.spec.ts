@@ -133,27 +133,18 @@ test("the palette opens with the keyboard shortcut", async ({ page }) => {
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
-test("the contact form validates and shows the unconfigured fallback", async ({
+test("contact offers email, LinkedIn and GitHub, and no form while sending isn't set up", async ({
   page,
 }) => {
   await page.goto("/#contact");
-  const form = page.locator("form");
-  await form.getByRole("button", { name: /Send message/ }).click();
-  await expect(form.getByText("Please enter your name.")).toBeVisible();
-  await expect(
-    form.getByText("Please enter a valid email address."),
-  ).toBeVisible();
-
-  await form.getByLabel("Name").fill("Test Visitor");
-  await form.getByLabel("Email").fill("visitor@example.com");
-  await form.getByLabel("Subject").fill("Hello");
-  await form.getByLabel("Message").fill("Just testing the contact form.");
-  await form.getByRole("button", { name: /Send message/ }).click();
-
-  const status = form.getByRole("status");
-  await expect(status).toContainText("wasn't sent");
-  await expect(status.getByRole("link", { name: /LinkedIn/ })).toBeVisible();
-  await expect(status).not.toContainText("has been sent");
+  const section = page.locator("#contact");
+  await expect(section.getByRole("link", { name: /Email/ })).toHaveAttribute(
+    "href",
+    "mailto:iby909@gmail.com",
+  );
+  await expect(section.getByRole("link", { name: /LinkedIn/ })).toBeVisible();
+  await expect(section.getByRole("link", { name: /GitHub/ })).toBeVisible();
+  await expect(section.locator("form")).toHaveCount(0);
 });
 
 test("mobile navigation smoke test", async ({ page }) => {

@@ -65,10 +65,11 @@ describe("terminal commands", () => {
     }
   });
 
-  it("lists the real project and coming-soon slots", () => {
+  it("lists the real projects and coming-soon slots", () => {
     const labels = texts(runCommand("projects").lines);
     expect(labels[0]).toMatch(/^PencePlot/);
-    expect(labels).toContain("Project 2 — Coming soon");
+    expect(labels[1]).toMatch(/^TimeByGlobe/);
+    expect(labels).toContain("Project 3 — Coming soon");
   });
 
   it("lists roles with their dates", () => {

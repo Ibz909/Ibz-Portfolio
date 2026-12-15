@@ -56,13 +56,20 @@ test("explorer selection works, and coming-soon slots have no links", async ({
 
   await tabs.nth(1).click();
   await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
-  const panel = page.getByRole("tabpanel", { name: /Project 2/ });
+  await expect(
+    page
+      .getByRole("tabpanel", { name: /TimeByGlobe/ })
+      .getByRole("link", { name: "Learn more about TimeByGlobe" }),
+  ).toHaveAttribute("href", "/projects/timebyglobe");
+
+  await tabs.nth(2).click();
+  const panel = page.getByRole("tabpanel", { name: /Project 3/ });
   await expect(panel).toBeVisible();
   await expect(panel.getByRole("link")).toHaveCount(0);
 
   await page.keyboard.press("ArrowLeft");
-  await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
-  await expect(tabs.first()).toBeFocused();
+  await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+  await expect(tabs.nth(1)).toBeFocused();
 });
 
 test("theme switch persists across reloads", async ({ page }) => {
@@ -99,7 +106,8 @@ test("the palette and terminal open, run and close", async ({ page }) => {
   await input.press("Enter");
   const log = terminal.getByRole("log");
   await expect(log).toContainText("PencePlot — Personal finance tracker");
-  await expect(log).toContainText("Project 2 — Coming soon");
+  await expect(log).toContainText("TimeByGlobe — Interactive historical atlas");
+  await expect(log).toContainText("Project 3 — Coming soon");
 
   await input.fill("nope");
   await input.press("Enter");
@@ -193,7 +201,13 @@ test("pages load without console errors or CSP violations", async ({
   });
   page.on("pageerror", (error) => problems.push(error.message));
 
-  for (const path of ["/", "/projects/penceplot", "/cv", "/changelog"]) {
+  for (const path of [
+    "/",
+    "/projects/penceplot",
+    "/projects/timebyglobe",
+    "/cv",
+    "/changelog",
+  ]) {
     const response = await page.goto(path);
     expect(response?.headers()["content-security-policy"]).toContain(
       "default-src 'self'",

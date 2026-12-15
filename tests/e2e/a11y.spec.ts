@@ -9,7 +9,14 @@ const summarise = (results: AxeResults) =>
     nodes: v.nodes.map((n) => n.target.join(" ")).slice(0, 5),
   }));
 
-const routes = ["/", "/projects/penceplot", "/cv", "/changelog", "/missing"];
+const routes = [
+  "/",
+  "/projects/penceplot",
+  "/projects/timebyglobe",
+  "/cv",
+  "/changelog",
+  "/missing",
+];
 
 /** Dialogs fade in (only movement is removed for reduced motion), so wait
  * for full opacity before measuring colour contrast. */

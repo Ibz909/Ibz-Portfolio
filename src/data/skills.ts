@@ -23,6 +23,15 @@ export const technologies: Record<TechId, Technology> = {
   servicenow: { id: "servicenow", label: "ServiceNow" },
   sharepoint: { id: "sharepoint", label: "SharePoint" },
   azure: { id: "azure", label: "Microsoft Azure" },
+  // Project technologies, shown on project cards and case studies.
+  hono: { id: "hono", label: "Hono" },
+  "cloudflare-workers": {
+    id: "cloudflare-workers",
+    label: "Cloudflare Workers",
+  },
+  maplibre: { id: "maplibre", label: "MapLibre GL JS" },
+  fastapi: { id: "fastapi", label: "FastAPI" },
+  postgresql: { id: "postgresql", label: "PostgreSQL + PostGIS" },
 };
 
 /** The toolkit section. Only confirmed technologies are listed. */

@@ -4,6 +4,12 @@ import sitemap from "./sitemap";
 describe("sitemap", () => {
   it("lists the homepage, each project and the standalone pages", () => {
     const paths = sitemap().map((entry) => new URL(entry.url).pathname);
-    expect(paths).toEqual(["/", "/projects/penceplot", "/cv", "/changelog"]);
+    expect(paths).toEqual([
+      "/",
+      "/projects/penceplot",
+      "/projects/timebyglobe",
+      "/cv",
+      "/changelog",
+    ]);
   });
 });

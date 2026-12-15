@@ -17,12 +17,12 @@ const fixture = (n: number): Project => ({
 });
 
 describe("ProjectExplorer", () => {
-  it("shows the real project plus two coming-soon slots", () => {
+  it("shows the real projects plus one coming-soon slot", () => {
     render(<ProjectExplorer />);
     const tabs = screen.getAllByRole("tab");
     expect(tabs).toHaveLength(3);
     expect(tabs[0]).toHaveAccessibleName(/PencePlot/);
-    expect(tabs[1]).toHaveAccessibleName(/Project 2 — Coming soon/);
+    expect(tabs[1]).toHaveAccessibleName(/TimeByGlobe/);
     expect(tabs[2]).toHaveAccessibleName(/Project 3 — Coming soon/);
     expect(tabs[0]).toHaveAttribute("aria-selected", "true");
   });
@@ -30,7 +30,7 @@ describe("ProjectExplorer", () => {
   it("gives coming-soon slots no links", async () => {
     const user = userEvent.setup();
     render(<ProjectExplorer />);
-    await user.click(screen.getByRole("tab", { name: /Project 2/ }));
+    await user.click(screen.getByRole("tab", { name: /Project 3/ }));
     const panel = screen.getByRole("tabpanel");
     expect(within(panel).getByText(/check back soon/i)).toBeInTheDocument();
     expect(within(panel).queryByRole("link")).not.toBeInTheDocument();

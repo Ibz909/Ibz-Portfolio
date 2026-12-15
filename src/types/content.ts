@@ -20,7 +20,12 @@ export type TechId =
   | "local-storage"
   | "servicenow"
   | "sharepoint"
-  | "azure";
+  | "azure"
+  | "hono"
+  | "cloudflare-workers"
+  | "maplibre"
+  | "fastapi"
+  | "postgresql";
 
 /** Where a technology has been used. Only set when confirmed. */
 export type TechContext = "university" | "personal-project" | "exploring";

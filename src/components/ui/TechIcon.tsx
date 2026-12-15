@@ -7,12 +7,17 @@ import {
 } from "lucide-react";
 import {
   siClaude,
+  siCloudflareworkers,
   siCss,
+  siFastapi,
   siGit,
   siGithub,
+  siHono,
   siHtml5,
   siJavascript,
+  siMaplibre,
   siNextdotjs,
+  siPostgresql,
   siPython,
   siReact,
   siTailwindcss,
@@ -44,6 +49,11 @@ const brands: Partial<Record<TechId, BrandEntry>> = {
   github: { icon: siGithub },
   "claude-code": { icon: siClaude, light: true },
   nextjs: { icon: siNextdotjs },
+  hono: { icon: siHono, light: true },
+  "cloudflare-workers": { icon: siCloudflareworkers, light: true },
+  maplibre: { icon: siMaplibre, light: true, dark: "#6b9be0" },
+  fastapi: { icon: siFastapi, light: true, dark: "#26b5a6" },
+  postgresql: { icon: siPostgresql, light: true, dark: "#6d8ff0" },
 };
 
 /** Technologies with no Simple Icons mark get a plain, generic icon. */

@@ -13,9 +13,9 @@ Read only the SPEC sections you need for the current phase. Don't re-read the wh
 
 ## Content honesty (hard rules)
 - Never invent personal content: dates, job titles, employers, achievements, statistics, testimonials, skills, features or projects.
-- The only real project is **Personal Finance Tracker** (https://github.com/Ibz909/Finance-Tracker). Describe only features you can verify in its repo. Keep anything unverified in `plannedFeatures`, or leave it out.
-- Project explorer slots 2 and 3 show clearly labelled **"Project 2 — Coming soon"** and **"Project 3 — Coming soon"** states. They have no fake titles, descriptions, screenshots or links, and they are not clickable as case studies. Generate them from data, so they disappear when real projects are added.
-- Experience entries come later. Until then the Experience section shows education only, with no empty or placeholder job entries.
+- The real projects are **PencePlot** (https://github.com/Ibz909/PencePlot, formerly Finance-Tracker) and **TimeByGlobe** (https://github.com/Ibz909/History-Globe). Describe only features you can verify in their repos. Keep anything unverified in `plannedFeatures`, or leave it out.
+- Empty project explorer slots (currently slot 3) show a clearly labelled **"Project N — Coming soon"** state. They have no fake titles, descriptions, screenshots or links, and they are not clickable as case studies. They are generated from data, so they disappear when real projects are added.
+- Experience entries come from the CV (`public/documents/ibrahim-murtaza-cv.pdf`). Never add roles or details that aren't in it.
 - No fake screenshots. Use an intentional preview placeholder until I supply real images.
 - The contact form must never pretend to send. If Resend isn't configured, show an honest fallback that points to LinkedIn.
 - No live Spotify, GitHub stats, contribution graphs, "Currently building" panels, avatars or AI chatbot.

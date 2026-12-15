@@ -31,11 +31,11 @@ describe("getCaseStudySections", () => {
     expect(ids).toEqual(["overview", "features", "next"]);
   });
 
-  it("does not invent PencePlot content that hasn't been supplied", () => {
-    const project = projects.find((p) => p.slug === "penceplot");
+  it("leaves out sections a real project hasn't supplied", () => {
+    const project = projects.find((p) => p.slug === "timebyglobe");
     expect(project).toBeDefined();
     const ids = getCaseStudySections(project as Project).map((s) => s.id);
-    for (const id of ["motivation", "challenges", "contributions", "lessons"]) {
+    for (const id of ["challenges", "contributions", "lessons"]) {
       expect(ids).not.toContain(id);
     }
   });

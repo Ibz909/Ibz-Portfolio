@@ -3,7 +3,7 @@
 A personal portfolio for Ibrahim Murtaza, Computer Science graduate. It's a fast, accessible Next.js site with a dark navy default theme and a designed light theme. It has a floating dock, a project explorer, case study pages, a command palette and a small terminal.
 
 - **Live site:** not deployed yet (see [Deploying to Vercel](#deploying-to-vercel))
-- **Featured project:** [PencePlot](https://github.com/Ibz909/Finance-Tracker), a private personal finance tracker
+- **Projects:** [PencePlot](https://github.com/Ibz909/PencePlot), a private personal finance tracker, and [TimeByGlobe](https://github.com/Ibz909/History-Globe), an interactive historical atlas
 
 ## Contents
 

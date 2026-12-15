@@ -76,6 +76,8 @@ export interface Project {
   repositoryUrl?: string;
   liveDemoUrl?: string;
   thumbnail?: string;
+  /** The project's own app icon, shown in the explorer's project list. */
+  icon?: string;
   screenshots?: ProjectScreenshot[];
   motivation?: string;
   implementedFeatures?: string[];

@@ -36,7 +36,7 @@ Use stable, compatible versions and check official docs where APIs may have chan
 - Name: Ibrahim Murtaza
 - Education: BSc Computer Science graduate, De Montfort University
 - GitHub: https://github.com/Ibz909
-- LinkedIn: https://www.linkedin.com/in/ibrahim-murtaza-159775218/
+- LinkedIn: https://www.linkedin.com/in/ibrahim-murtaza9/
 - Featured project: Personal Finance Tracker (https://github.com/Ibz909/Finance-Tracker)
 - Career interests: front-end development, software development, web applications, AI-assisted development, prompt engineering, future full-stack development, integrating AI into applications.
 

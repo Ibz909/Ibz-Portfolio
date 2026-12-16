@@ -10,7 +10,7 @@ export const socials: Record<SocialId, Social> = {
   linkedin: {
     id: "linkedin",
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/ibrahim-murtaza-159775218/",
+    href: "https://www.linkedin.com/in/ibrahim-murtaza9/",
     description: "Connect with me professionally.",
   },
 };

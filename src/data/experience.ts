@@ -1,6 +1,6 @@
 import type { ExperienceEntry } from "@/types/content";
 
-// Taken from Ibrahim's CV (Nov 2026), newest first. Kept short on purpose:
+// Taken from Ibrahim's CV (Dec 2026), newest first. Kept short on purpose:
 // the full detail lives in the CV. School-era placements are left to the CV.
 export const experience: ExperienceEntry[] = [
   {

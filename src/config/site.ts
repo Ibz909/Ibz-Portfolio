@@ -32,7 +32,7 @@ export const site = {
     description: "Explore my experience, education and skills.",
     available: true,
     path: "/documents/ibrahim-murtaza-cv.pdf",
-    lastUpdated: "2026-11-28" as string | undefined,
+    lastUpdated: "2026-12-16" as string | undefined,
   },
   contact: {
     /** Shown as an Email link in Contact and the terminal. Also on the CV. */
